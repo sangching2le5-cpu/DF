@@ -1,0 +1,4278 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unit 13 – Global Problems | B1–B2 British English Communication Course</title>
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & BASE STYLES (Pastel Blue, White & Soft Slate Palette)
+       ========================================================================== */
+    :root {
+      --bg-app: #f4f7fb;
+      --bg-surface: #ffffff;
+      --bg-pastel: #eef4fc;
+      --bg-pastel-hover: #e0ecfa;
+      --bg-subtle: #f8fafc;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --primary-light: #dbeafe;
+      --accent-teal: #0d9488;
+      --accent-teal-bg: #ccfbf1;
+      --accent-amber: #d97706;
+      --accent-amber-bg: #fef3c7;
+      --accent-rose: #e11d48;
+      --accent-rose-bg: #ffe4e6;
+      --text-main: #1e293b;
+      --text-muted: #475569;
+      --text-light: #64748b;
+      --border: #cbd5e1;
+      --border-soft: #e2e8f0;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.07);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --sidebar-width: 285px;
+      --header-height: 66px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-app);
+      color: var(--text-main);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    button, input, textarea, select {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      transition: all 0.18s ease;
+    }
+
+    /* ==========================================================================
+       2. APP SHELL & TOP TOOLBAR
+       ========================================================================== */
+    .top-toolbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--header-height);
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 1rem;
+      z-index: 1000;
+      gap: 0.75rem;
+    }
+
+    .toolbar-left {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      min-width: 0;
+    }
+
+    .btn-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-pastel);
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .btn-icon:hover {
+      background: var(--bg-pastel-hover);
+    }
+
+    .course-brand {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .course-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--primary);
+    }
+
+    .course-title-bar {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-main);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .toolbar-center {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .progress-pill {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: var(--bg-pastel);
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      border: 1px solid var(--primary-light);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--primary-dark);
+    }
+
+    .progress-track {
+      width: 80px;
+      height: 7px;
+      background: #cbd5e1;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      width: 0%;
+      transition: width 0.35s ease;
+    }
+
+    .toolbar-right {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.52rem 0.9rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.86rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 2px 5px rgba(37, 99, 235, 0.25);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--bg-pastel);
+      color: var(--primary-dark);
+      border: 1px solid var(--primary-light);
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-pastel-hover);
+    }
+
+    .btn-outline {
+      background: var(--bg-surface);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      background: var(--bg-subtle);
+      border-color: var(--text-light);
+    }
+
+    .btn-success {
+      background: var(--accent-teal);
+      color: #ffffff;
+    }
+
+    .btn-success:hover {
+      filter: brightness(0.95);
+    }
+
+    .btn-danger-soft {
+      background: var(--accent-rose-bg);
+      color: var(--accent-rose);
+      border: 1px solid #fecdd3;
+    }
+
+    .btn-danger-soft:hover {
+      background: #fecdd3;
+    }
+
+    .btn-sm {
+      padding: 0.36rem 0.7rem;
+      font-size: 0.8rem;
+    }
+
+    /* Print Dropdown */
+    .print-menu-wrapper {
+      position: relative;
+    }
+
+    .print-dropdown {
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      width: 265px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-md);
+      padding: 0.5rem;
+      display: none;
+      flex-direction: column;
+      gap: 0.3rem;
+      z-index: 1100;
+    }
+
+    .print-dropdown.open {
+      display: flex;
+    }
+
+    .print-option-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+      padding: 0.65rem 0.8rem;
+      border-radius: var(--radius-sm);
+      color: var(--text-main);
+    }
+
+    .print-option-btn:hover {
+      background: var(--bg-pastel);
+    }
+
+    .print-option-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    .print-option-desc {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* ==========================================================================
+       3. SIDEBAR & MAIN WORKSPACE LAYOUT
+       ========================================================================== */
+    .app-layout {
+      display: flex;
+      padding-top: var(--header-height);
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      width: var(--sidebar-width);
+      background: var(--bg-surface);
+      border-right: 1px solid var(--border-soft);
+      position: fixed;
+      top: var(--header-height);
+      bottom: 0;
+      left: 0;
+      overflow-y: auto;
+      padding: 1.15rem 0.85rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.25s ease;
+      z-index: 900;
+    }
+
+    body.sidebar-collapsed .sidebar {
+      transform: translateX(-100%);
+    }
+
+    .sidebar-backdrop {
+      display: none;
+      position: fixed;
+      inset: var(--header-height) 0 0 0;
+      background: rgba(15, 23, 42, 0.35);
+      z-index: 850;
+    }
+
+    .nav-section-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-light);
+      padding: 0 0.75rem 0.5rem;
+    }
+
+    .nav-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .nav-item-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-align: left;
+      padding: 0.68rem 0.8rem;
+      border-radius: var(--radius-sm);
+      color: var(--text-main);
+      font-size: 0.9rem;
+      font-weight: 500;
+      gap: 0.5rem;
+    }
+
+    .nav-item-btn:hover {
+      background: var(--bg-pastel);
+    }
+
+    .nav-item-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 600;
+      box-shadow: 0 2px 6px rgba(37, 99, 235, 0.25);
+    }
+
+    .nav-item-left {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      min-width: 0;
+    }
+
+    .nav-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      background: var(--bg-pastel);
+      color: var(--primary-dark);
+      font-size: 0.75rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .nav-item-btn.active .nav-num {
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+    }
+
+    .nav-title-text {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .nav-check {
+      font-size: 0.82rem;
+      color: var(--accent-teal);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .nav-item-btn.active .nav-check {
+      color: #a7f3d0;
+    }
+
+    .sidebar-footer {
+      margin-top: 1.5rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .stat-mini-box {
+      background: var(--bg-pastel);
+      border-radius: var(--radius-sm);
+      padding: 0.75rem;
+      font-size: 0.82rem;
+    }
+
+    .stat-mini-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 0.25rem;
+      color: var(--text-muted);
+    }
+
+    .stat-mini-row strong {
+      color: var(--text-main);
+    }
+
+    .main-workspace {
+      flex: 1;
+      margin-left: var(--sidebar-width);
+      padding: 1.75rem 2rem 3.5rem;
+      transition: margin-left 0.25s ease;
+      max-width: 100%;
+    }
+
+    body.sidebar-collapsed .main-workspace {
+      margin-left: 0;
+    }
+
+    .content-container {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    /* ==========================================================================
+       4. TEXTBOOK CARDS, HEADINGS & EDUCATIONAL COMPONENTS
+       ========================================================================== */
+    .lesson-hero {
+      background: linear-gradient(135deg, #ffffff 0%, #eef4fc 100%);
+      border: 1px solid var(--primary-light);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem 2rem;
+      margin-bottom: 1.5rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .lesson-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .tag-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.24rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .badge-blue {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+    }
+
+    .badge-teal {
+      background: var(--accent-teal-bg);
+      color: #0f766e;
+    }
+
+    .badge-amber {
+      background: var(--accent-amber-bg);
+      color: #b45309;
+    }
+
+    .lesson-title {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.25;
+      margin-bottom: 0.5rem;
+    }
+
+    .lesson-subtitle {
+      color: var(--text-muted);
+      font-size: 1rem;
+    }
+
+    .complete-toggle-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      padding: 0.45rem 0.85rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .complete-toggle-label input {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--accent-teal);
+      cursor: pointer;
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1.1rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 2px solid var(--bg-pastel);
+    }
+
+    .card-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .section-tag {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.15rem 0.55rem;
+      border-radius: 6px;
+    }
+
+    /* Grid Helpers */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    /* Vocabulary Rich Cards inside Lessons */
+    .vocab-list-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 1rem;
+    }
+
+    .vocab-entry {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-soft);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--radius-sm);
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.55rem;
+    }
+
+    .vocab-entry-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.5rem;
+    }
+
+    .vocab-word {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .vocab-pos {
+      font-size: 0.78rem;
+      font-style: italic;
+      color: var(--text-light);
+      font-weight: 500;
+    }
+
+    .vocab-ipa {
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      color: var(--primary-dark);
+      background: var(--primary-light);
+      padding: 0.12rem 0.45rem;
+      border-radius: 5px;
+      display: inline-block;
+      margin-top: 2px;
+    }
+
+    .vocab-vi {
+      font-weight: 700;
+      color: var(--accent-teal);
+      font-size: 0.94rem;
+    }
+
+    .vocab-def {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .vocab-example {
+      background: var(--bg-surface);
+      padding: 0.55rem 0.7rem;
+      border-radius: 6px;
+      border: 1px solid var(--border-soft);
+      font-size: 0.86rem;
+      color: var(--text-main);
+    }
+
+    .vocab-colloc {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .vocab-colloc strong {
+      color: var(--text-main);
+    }
+
+    .vocab-q {
+      font-size: 0.84rem;
+      color: var(--primary-dark);
+      background: var(--bg-pastel);
+      padding: 0.45rem 0.65rem;
+      border-radius: 6px;
+    }
+
+    .status-chip {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 0.22rem 0.55rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-muted);
+    }
+
+    .status-chip.known {
+      background: var(--accent-teal-bg);
+      color: #0f766e;
+      border-color: #99f6e4;
+    }
+
+    .status-chip.practice {
+      background: var(--accent-amber-bg);
+      color: #b45309;
+      border-color: #fde68a;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-soft);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.92rem;
+    }
+
+    th {
+      background: var(--bg-pastel);
+      color: var(--primary-dark);
+      font-weight: 700;
+      padding: 0.75rem 0.9rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    td {
+      padding: 0.75rem 0.9rem;
+      border-bottom: 1px solid var(--border-soft);
+      vertical-align: top;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Callout / Nuance Comparison Box */
+    .callout-box {
+      background: var(--bg-pastel);
+      border: 1px solid var(--primary-light);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--radius-sm);
+      padding: 1rem 1.15rem;
+      margin: 1rem 0;
+    }
+
+    .callout-title {
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 0.35rem;
+      font-size: 0.96rem;
+    }
+
+    /* ==========================================================================
+       5. INTERACTIVE DIALOGUE PRACTICE MODULE
+       ========================================================================== */
+    .dialogue-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 1.15rem;
+    }
+
+    .dialogue-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.85rem;
+      border-bottom: 1px solid var(--border-soft);
+      align-items: center;
+    }
+
+    .dialogue-lines {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .d-line {
+      display: flex;
+      gap: 0.75rem;
+      align-items: flex-start;
+    }
+
+    .d-line.speaker-b {
+      flex-direction: row-reverse;
+    }
+
+    .speaker-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+    }
+
+    .speaker-a .speaker-avatar {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .speaker-b .speaker-avatar {
+      background: var(--accent-teal);
+      color: #ffffff;
+    }
+
+    .d-bubble {
+      max-width: 82%;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 0.75rem 1rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .speaker-b .d-bubble {
+      background: #f0fdfa;
+      border-color: #ccfbf1;
+    }
+
+    .d-speaker-name {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-light);
+      margin-bottom: 0.2rem;
+    }
+
+    .d-en {
+      font-size: 0.96rem;
+      color: var(--text-main);
+    }
+
+    .d-en mark {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      padding: 0.05rem 0.3rem;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+
+    .d-vi {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      font-style: italic;
+      margin-top: 0.35rem;
+      padding-top: 0.35rem;
+      border-top: 1px dashed var(--border);
+    }
+
+    .d-hidden-text {
+      background: #e2e8f0;
+      color: transparent;
+      border-radius: 6px;
+      user-select: none;
+      cursor: pointer;
+      position: relative;
+      padding: 0.25rem 0.5rem;
+    }
+
+    .d-hidden-text::after {
+      content: "Click to reveal line for self-check";
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    /* Dialogue Cloze Exercise */
+    .cloze-select {
+      padding: 0.22rem 0.45rem;
+      border-radius: 6px;
+      border: 1px solid var(--primary);
+      background: var(--bg-pastel);
+      color: var(--primary-dark);
+      font-weight: 600;
+      margin: 0 0.2rem;
+    }
+
+    .cloze-select.correct {
+      background: var(--accent-teal-bg);
+      border-color: var(--accent-teal);
+      color: #0f766e;
+    }
+
+    .cloze-select.incorrect {
+      background: var(--accent-rose-bg);
+      border-color: var(--accent-rose);
+      color: var(--accent-rose);
+    }
+
+    /* ==========================================================================
+       6. SPEAKING MODULE, TIMER & SELF-ASSESSMENT
+       ========================================================================== */
+    .timer-bar {
+      background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+      color: #ffffff;
+      border-radius: var(--radius-md);
+      padding: 1rem 1.35rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .timer-display {
+      font-family: var(--font-mono);
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: #93c5fd;
+    }
+
+    .level-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .level-tab-btn {
+      padding: 0.6rem 1rem;
+      border-radius: var(--radius-sm);
+      background: var(--bg-pastel);
+      color: var(--text-main);
+      font-weight: 600;
+      font-size: 0.9rem;
+      border: 1px solid var(--border-soft);
+    }
+
+    .level-tab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .speaking-prompt-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 1.15rem;
+      margin-bottom: 1rem;
+    }
+
+    .sp-question {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 0.6rem;
+    }
+
+    .sp-hints {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .hint-pill {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.18rem 0.55rem;
+      border-radius: 999px;
+    }
+
+    .sp-starter {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      background: var(--bg-surface);
+      padding: 0.55rem 0.8rem;
+      border-radius: 6px;
+      border-left: 3px solid var(--accent-teal);
+      margin-bottom: 0.65rem;
+    }
+
+    .model-answer-box {
+      margin-top: 0.65rem;
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+      border-radius: 8px;
+      padding: 0.85rem;
+      font-size: 0.9rem;
+      color: #115e59;
+      display: none;
+    }
+
+    .model-answer-box.visible {
+      display: block;
+    }
+
+    .checklist-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.65rem;
+    }
+
+    .checklist-item {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      background: var(--bg-subtle);
+      padding: 0.65rem 0.85rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-soft);
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .checklist-item input {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--primary);
+    }
+
+    /* ==========================================================================
+       7. VOCABULARY FLASHCARDS & CONTEXTUAL QUIZ MODULE
+       ========================================================================== */
+    .flashcard-stage {
+      background: linear-gradient(145deg, #ffffff, #eef4fc);
+      border: 2px solid var(--primary-light);
+      border-radius: var(--radius-lg);
+      padding: 2rem 1.5rem;
+      text-align: center;
+      min-height: 260px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: var(--shadow-md);
+      margin: 1rem 0;
+      transition: transform 0.15s ease;
+    }
+
+    .flashcard-stage:hover {
+      transform: translateY(-2px);
+    }
+
+    .fc-word {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .fc-ipa {
+      font-family: var(--font-mono);
+      font-size: 1rem;
+      color: var(--primary);
+      margin: 0.35rem 0 0.75rem;
+    }
+
+    .fc-back-content {
+      margin-top: 1rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      max-width: 600px;
+      width: 100%;
+    }
+
+    .fc-meaning {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--accent-teal);
+      margin-bottom: 0.4rem;
+    }
+
+    .quiz-block {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 1.15rem;
+      margin-bottom: 1rem;
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 0.55rem;
+      margin-top: 0.65rem;
+    }
+
+    .quiz-opt-btn {
+      text-align: left;
+      padding: 0.65rem 0.85rem;
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .quiz-opt-btn:hover {
+      background: var(--bg-pastel);
+      border-color: var(--primary);
+    }
+
+    .quiz-opt-btn.selected-correct {
+      background: var(--accent-teal-bg);
+      border-color: var(--accent-teal);
+      color: #0f766e;
+      font-weight: 700;
+    }
+
+    .quiz-opt-btn.selected-wrong {
+      background: var(--accent-rose-bg);
+      border-color: var(--accent-rose);
+      color: var(--accent-rose);
+    }
+
+    .quiz-feedback {
+      margin-top: 0.65rem;
+      font-size: 0.86rem;
+      padding: 0.55rem 0.75rem;
+      border-radius: 6px;
+      display: none;
+    }
+
+    .quiz-feedback.show {
+      display: block;
+    }
+
+    .quiz-feedback.ok {
+      background: var(--accent-teal-bg);
+      color: #0f766e;
+    }
+
+    .quiz-feedback.err {
+      background: var(--accent-rose-bg);
+      color: var(--accent-rose);
+    }
+
+    /* Personal Notes & Lesson Footer Nav */
+    .notes-textarea {
+      width: 100%;
+      min-height: 100px;
+      padding: 0.85rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      resize: vertical;
+      color: var(--text-main);
+    }
+
+    .notes-textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: var(--bg-surface);
+    }
+
+    .lesson-bottom-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-top: 2rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Custom Modal (Replaces alert / confirm) */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.5);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 2000;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--bg-surface);
+      border-radius: var(--radius-md);
+      max-width: 440px;
+      width: 100%;
+      padding: 1.5rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    .modal-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .modal-body {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.6rem;
+    }
+
+    /* Print Container (Hidden on Screen, Visible in @media print) */
+    #print-document-root {
+      display: none;
+    }
+
+    /* ==========================================================================
+       8. RESPONSIVE DESIGN (iPad, Tablet & Mobile)
+       ========================================================================== */
+    @media (max-width: 960px) {
+      .sidebar {
+        transform: translateX(-100%);
+      }
+      body.sidebar-open-mobile .sidebar {
+        transform: translateX(0);
+      }
+      body.sidebar-open-mobile .sidebar-backdrop {
+        display: block;
+      }
+      .main-workspace {
+        margin-left: 0 !important;
+        padding: 1.25rem 1rem 3rem;
+      }
+      .grid-2, .grid-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .toolbar-center {
+        display: none;
+      }
+      .lesson-hero {
+        padding: 1.25rem;
+      }
+      .lesson-title {
+        font-size: 1.38rem;
+      }
+      .d-bubble {
+        max-width: 92%;
+      }
+      .btn-label-hide-sm {
+        display: none;
+      }
+    }
+
+    /* ==========================================================================
+       9. PROFESSIONAL A4 PRINT & PDF EXPORT STYLESHEET
+       ========================================================================== */
+    @page {
+      size: A4 portrait;
+      margin: 16mm 15mm 18mm 15mm;
+    }
+
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        font-family: "Georgia", "Times New Roman", serif;
+        font-size: 10.5pt;
+        line-height: 1.45;
+      }
+
+      /* Hide interactive application shell */
+      .top-toolbar,
+      .sidebar,
+      .sidebar-backdrop,
+      .main-workspace,
+      .modal-overlay {
+        display: none !important;
+      }
+
+      /* Show dedicated print container */
+      #print-document-root {
+        display: block !important;
+        width: 100%;
+        background: #ffffff;
+        color: #000000;
+      }
+
+      .print-cover-page {
+        page-break-after: always;
+        border: 2px solid #000000;
+        padding: 28mm 18mm;
+        text-align: center;
+        min-height: 245mm;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      .print-cover-tag {
+        font-family: Arial, sans-serif;
+        font-size: 10pt;
+        font-weight: bold;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        border-bottom: 1px solid #000;
+        padding-bottom: 6pt;
+        display: inline-block;
+      }
+
+      .print-cover-title {
+        font-family: Arial, sans-serif;
+        font-size: 28pt;
+        font-weight: 800;
+        margin: 18pt 0 8pt;
+        line-height: 1.2;
+      }
+
+      .print-cover-sub {
+        font-size: 13pt;
+        color: #222222;
+        margin-bottom: 20pt;
+      }
+
+      .print-toc-box {
+        text-align: left;
+        border-top: 1.5px solid #000;
+        border-bottom: 1.5px solid #000;
+        padding: 14pt 0;
+        margin: 16pt 0;
+      }
+
+      .print-toc-box h3 {
+        font-family: Arial, sans-serif;
+        font-size: 12pt;
+        margin-bottom: 8pt;
+        text-transform: uppercase;
+      }
+
+      .print-toc-list {
+        list-style: none;
+        font-family: Arial, sans-serif;
+        font-size: 10.5pt;
+      }
+
+      .print-toc-list li {
+        padding: 3.5pt 0;
+        border-bottom: 1px dotted #888;
+        display: flex;
+        justify-content: space-between;
+      }
+
+      .print-section-break {
+        page-break-before: always;
+      }
+
+      .print-header-banner {
+        border-bottom: 2px solid #000000;
+        padding-bottom: 6pt;
+        margin-bottom: 12pt;
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+      }
+
+      .print-header-banner h1 {
+        font-family: Arial, sans-serif;
+        font-size: 16pt;
+        font-weight: 800;
+      }
+
+      .print-header-meta {
+        font-family: Arial, sans-serif;
+        font-size: 8.5pt;
+        color: #333333;
+      }
+
+      .print-h2 {
+        font-family: Arial, sans-serif;
+        font-size: 12pt;
+        font-weight: 700;
+        background: #f2f2f2;
+        border-left: 4px solid #000000;
+        padding: 4pt 8pt;
+        margin: 12pt 0 7pt;
+        page-break-after: avoid;
+      }
+
+      .print-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 10pt;
+        font-size: 9.5pt;
+      }
+
+      .print-table thead {
+        display: table-header-group;
+      }
+
+      .print-table tr {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .print-table th {
+        background: #e9e9e9 !important;
+        color: #000000 !important;
+        font-family: Arial, sans-serif;
+        font-weight: 700;
+        border: 1px solid #333333;
+        padding: 5pt 6pt;
+      }
+
+      .print-table td {
+        border: 1px solid #666666;
+        padding: 4.5pt 6pt;
+        vertical-align: top;
+      }
+
+      .print-dialogue-block {
+        border: 1px solid #444444;
+        padding: 8pt 10pt;
+        margin-bottom: 10pt;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .print-dialogue-line {
+        margin-bottom: 4pt;
+      }
+
+      .print-box {
+        border: 1px solid #555555;
+        padding: 7pt 9pt;
+        margin-bottom: 8pt;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .print-list {
+        margin-left: 16pt;
+        margin-bottom: 8pt;
+      }
+
+      .print-list li {
+        margin-bottom: 3pt;
+      }
+
+      .print-footer-note {
+        margin-top: 14pt;
+        padding-top: 6pt;
+        border-top: 1px solid #888;
+        font-family: Arial, sans-serif;
+        font-size: 8pt;
+        color: #444;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       TOP TOOLBAR
+       ======================================================================== -->
+  <header class="top-toolbar">
+    <div class="toolbar-left">
+      <button class="btn-icon" id="sidebarToggleBtn" title="Toggle Lesson Menu" aria-label="Toggle Lesson Menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+      <div class="course-brand">
+        <span class="course-badge">Unit 13 • B1–B2 British English</span>
+        <span class="course-title-bar" id="toolbarCurrentTitle">Global Problems – Course Overview</span>
+      </div>
+    </div>
+
+    <div class="toolbar-center">
+      <div class="progress-pill" title="Overall Course Completion">
+        <span>Progress: <strong id="topProgressPercent">0%</strong></span>
+        <div class="progress-track">
+          <div class="progress-fill" id="topProgressFill"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="toolbar-right">
+      <button class="btn btn-secondary" id="quickPrintLessonBtn" title="Print or Save Current Lesson as PDF">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="6 9 6 2 18 2 18 9"></polyline>
+          <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+          <rect x="6" y="14" width="12" height="8"></rect>
+        </svg>
+        <span class="btn-label-hide-sm">Print Lesson</span>
+      </button>
+
+      <div class="print-menu-wrapper">
+        <button class="btn btn-primary" id="printMenuToggleBtn" aria-expanded="false">
+          <span>Print / PDF Options</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </button>
+        <div class="print-dropdown" id="printDropdown">
+          <button class="print-option-btn" data-print-mode="lesson">
+            <span class="print-option-title">Option A: Print Current Lesson</span>
+            <span class="print-option-desc">A4 worksheet of the active lesson only</span>
+          </button>
+          <button class="print-option-btn" data-print-mode="course">
+            <span class="print-option-title">Option B: Print Entire Course</span>
+            <span class="print-option-desc">Full textbook with Cover Page &amp; Contents</span>
+          </button>
+          <button class="print-option-btn" data-print-mode="vocab">
+            <span class="print-option-title">Option C: Print Vocabulary List</span>
+            <span class="print-option-desc">Compact A4 reference table (IPA &amp; meanings)</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       APP SHELL (SIDEBAR + MAIN CONTENT)
+       ======================================================================== -->
+  <div class="app-layout">
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <aside class="sidebar" id="sidebar">
+      <div>
+        <div class="nav-section-label">Unit 13 Curriculum</div>
+        <ul class="nav-list" id="sidebarNavList">
+          <!-- Populated dynamically by JS -->
+        </ul>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="stat-mini-box">
+          <div class="stat-mini-row">
+            <span>Lessons Completed:</span>
+            <strong id="sideLessonsStat">0 / 8</strong>
+          </div>
+          <div class="stat-mini-row">
+            <span>Vocabulary Mastered:</span>
+            <strong id="sideVocabStat">0 / 35</strong>
+          </div>
+          <div class="stat-mini-row" style="margin-bottom:0;">
+            <span>Need Practice:</span>
+            <strong id="sidePracticeStat">0 words</strong>
+          </div>
+        </div>
+        <button class="btn btn-danger-soft btn-sm" id="resetProgressBtn" style="width:100%;">
+          Reset All Progress
+        </button>
+      </div>
+    </aside>
+
+    <main class="main-workspace">
+      <div class="content-container" id="lessonContainer">
+        <!-- Dynamic Lesson Content Rendered Here -->
+      </div>
+    </main>
+  </div>
+
+  <!-- ========================================================================
+       CUSTOM CONFIRMATION MODAL (No window.confirm / window.alert)
+       ======================================================================== -->
+  <div class="modal-overlay" id="confirmModal">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-title" id="modalTitle">Confirm Action</div>
+      <div class="modal-body" id="modalBody">Are you sure?</div>
+      <div class="modal-actions">
+        <button class="btn btn-outline" id="modalCancelBtn">Cancel</button>
+        <button class="btn btn-danger-soft" id="modalConfirmBtn">Yes, Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       DEDICATED PRINT DOCUMENT CONTAINER (A4 FORMATTED)
+       ======================================================================== -->
+  <div id="print-document-root" aria-hidden="true"></div>
+
+  <!-- ========================================================================
+       COMPLETE CURRICULUM DATA & APPLICATION LOGIC
+       ======================================================================== -->
+  <script>
+    (function () {
+      "use strict";
+
+      /* ----------------------------------------------------------------------
+         1. COMPREHENSIVE BRITISH ENGLISH CURRICULUM DATA (UNIT 13)
+         ---------------------------------------------------------------------- */
+      const VOCABULARY_DB = [
+        // LESSON 1: TALKING ABOUT DISASTERS (16 items)
+        {
+          id: "earthquake",
+          lesson: 1,
+          word: "earthquake",
+          pos: "noun [C]",
+          ipa: "/ˈɜːθkweɪk/",
+          vi: "Động đất",
+          def: "A sudden, violent shaking of the earth's surface, often causing great destruction.",
+          example: "A powerful earthquake struck the coastal region early yesterday morning.",
+          collocations: "severe earthquake, earthquake zone, survive an earthquake",
+          question: "What should people do indoors when an earthquake begins?"
+        },
+        {
+          id: "flood",
+          lesson: 1,
+          word: "flood",
+          pos: "noun [C/U] & verb",
+          ipa: "/flʌd/",
+          vi: "Lũ lụt",
+          def: "A large amount of water covering an area that is usually dry.",
+          example: "Heavy monsoon rain caused severe floods across several central provinces.",
+          collocations: "flash flood, flood defences, flood damage",
+          question: "What usually causes floods in your town or city?"
+        },
+        {
+          id: "drought",
+          lesson: 1,
+          word: "drought",
+          pos: "noun [C/U]",
+          ipa: "/draʊt/",
+          vi: "Hạn hán",
+          def: "A long period of time when there is little or no rain.",
+          example: "Farmers lost most of their rice crops after a six-month drought.",
+          collocations: "prolonged drought, suffer from drought, severe drought",
+          question: "How does a prolonged drought affect farmers and food prices?"
+        },
+        {
+          id: "volcano",
+          lesson: 1,
+          word: "volcano",
+          pos: "noun [C]",
+          ipa: "/vɒlˈkeɪnəʊ/",
+          vi: "Núi lửa",
+          def: "A mountain with a large opening at the top through which gases and lava are forced out.",
+          example: "Thousands of residents living near the active volcano were evacuated.",
+          collocations: "active volcano, dormant volcano, volcano crater",
+          question: "Would you ever visit a country famous for an active volcano?"
+        },
+        {
+          id: "eruption",
+          lesson: 1,
+          word: "eruption",
+          pos: "noun [C/U]",
+          ipa: "/ɪˈrʌpʃən/",
+          vi: "Sự phun trào",
+          def: "An occasion when a volcano explodes and throws out fire, rocks, and ash.",
+          example: "The volcanic eruption sent a thick cloud of ash into the sky.",
+          collocations: "volcanic eruption, sudden eruption, trigger an eruption",
+          question: "How can a volcanic eruption disrupt international air travel?"
+        },
+        {
+          id: "famine",
+          lesson: 1,
+          word: "famine",
+          pos: "noun [C/U]",
+          ipa: "/ˈfæmɪn/",
+          vi: "Nạn đói",
+          def: "A lack of food during a long period of time in a region, causing illness and death.",
+          example: "Years of conflict and crop failure led to a widespread famine.",
+          collocations: "famine relief, suffer from famine, prevent famine",
+          question: "What are the main causes of famine in the modern world?"
+        },
+        {
+          id: "landslide",
+          lesson: 1,
+          word: "landslide",
+          pos: "noun [C]",
+          ipa: "/ˈlændslaɪd/",
+          vi: "Sạt lở đất",
+          def: "A mass of earth, rock, etc. that falls down the slope of a mountain or a cliff.",
+          example: "The mountain road was completely blocked by a massive landslide.",
+          collocations: "mud and landslide, trigger a landslide, landslide warning",
+          question: "Why do landslides happen more frequently when forests are cut down?"
+        },
+        {
+          id: "epidemic",
+          lesson: 1,
+          word: "epidemic",
+          pos: "noun [C]",
+          ipa: "/ˌepɪˈdemɪk/",
+          vi: "Dịch bệnh",
+          def: "A large number of cases of a particular disease happening at the same time in a community.",
+          example: "Health officials worked quickly to stop the flu epidemic from spreading.",
+          collocations: "outbreak of an epidemic, control an epidemic, global epidemic",
+          question: "What steps should communities take at the start of an epidemic?"
+        },
+        {
+          id: "explosion",
+          lesson: 1,
+          word: "explosion",
+          pos: "noun [C]",
+          ipa: "/ɪkˈspləʊʒən/",
+          vi: "Vụ nổ",
+          def: "The sudden violent bursting and loud noise of something such as a bomb or gas pipe.",
+          example: "A gas explosion damaged several shops in the city centre last night.",
+          collocations: "gas explosion, massive explosion, cause an explosion",
+          question: "How can factories reduce the risk of an industrial explosion?"
+        },
+        {
+          id: "hurricane",
+          lesson: 1,
+          word: "hurricane",
+          pos: "noun [C]",
+          ipa: "/ˈhʌrɪkən/",
+          vi: "Bão lớn (Đại Tây Dương)",
+          def: "A violent storm with very strong winds, especially in the western Atlantic Ocean.",
+          example: "The hurricane destroyed hundreds of wooden roofs along the coast.",
+          collocations: "hurricane warning, hit by a hurricane, category-4 hurricane",
+          question: "How do people prepare their houses before a hurricane arrives?"
+        },
+        {
+          id: "tornado",
+          lesson: 1,
+          word: "tornado",
+          pos: "noun [C]",
+          ipa: "/tɔːˈneɪdəʊ/",
+          vi: "Lốc xoáy",
+          def: "A violent storm with very strong winds which move in a circle.",
+          example: "A tornado swept through the small farming town in less than ten minutes.",
+          collocations: "tornado warning, destructive tornado, swept through by a tornado",
+          question: "Why is a tornado so difficult to predict in advance?"
+        },
+        {
+          id: "typhoon",
+          lesson: 1,
+          word: "typhoon",
+          pos: "noun [C]",
+          ipa: "/taɪˈfuːn/",
+          vi: "Bão nhiệt đới (Tây Thái Bình Dương)",
+          def: "A violent tropical storm with very strong winds in the western Pacific Ocean.",
+          example: "Every autumn, central Vietnam prepares carefully for the typhoon season.",
+          collocations: "typhoon season, powerful typhoon, brace for a typhoon",
+          question: "How can coastal families stay safe during a strong typhoon?"
+        },
+        {
+          id: "tropical-storm",
+          lesson: 1,
+          word: "tropical storm",
+          pos: "noun [C]",
+          ipa: "/ˈtrɒpɪkəl stɔːm/",
+          vi: "Bão nhiệt đới",
+          def: "A severe storm formed over warm tropical oceans with heavy rain and strong winds.",
+          example: "Meteorologists warned that the tropical storm could strengthen overnight.",
+          collocations: "severe tropical storm, tropical storm warning",
+          question: "What problems does a tropical storm bring even before it reaches land?"
+        },
+        {
+          id: "war",
+          lesson: 1,
+          word: "war",
+          pos: "noun [C/U]",
+          ipa: "/wɔː/",
+          vi: "Chiến tranh",
+          def: "A situation in which two or more countries or groups of people fight against each other.",
+          example: "War forces millions of ordinary families to abandon their homes.",
+          collocations: "declare war, break out of war, prisoners of war",
+          question: "How does war affect education and healthcare for young people?"
+        },
+        {
+          id: "civil-war",
+          lesson: 1,
+          word: "civil war",
+          pos: "noun [C/U]",
+          ipa: "/ˌsɪvəl ˈwɔː/",
+          vi: "Nội chiến",
+          def: "A war between groups of people in the same country.",
+          example: "The prolonged civil war divided communities and ruined the economy.",
+          collocations: "outbreak of civil war, end a civil war, flee a civil war",
+          question: "Why is rebuilding a country after a civil war especially challenging?"
+        },
+        {
+          id: "natural-disaster",
+          lesson: 1,
+          word: "natural disaster",
+          pos: "noun [C]",
+          ipa: "/ˌnætʃrəl dɪˈzɑːstə/",
+          vi: "Thảm họa thiên nhiên",
+          def: "A sudden and terrible event in nature (such as a hurricane, tornado, or flood) that results in serious damage.",
+          example: "Climate change is increasing the frequency of extreme natural disasters.",
+          collocations: "experience a natural disaster, natural disaster relief",
+          question: "Which natural disaster do you think is the most dangerous, and why?"
+        },
+
+        // LESSON 2: PEOPLE AND CONSEQUENCES (10 items)
+        {
+          id: "casualty",
+          lesson: 2,
+          word: "casualty",
+          pos: "noun [C]",
+          ipa: "/ˈkæʒuəlti/",
+          vi: "Người chết hoặc bị thương (thương vong)",
+          def: "A person who is killed or injured in war or in an accident/disaster.",
+          example: "Fortunately, early warnings kept the number of casualties very low.",
+          collocations: "heavy casualties, civilian casualties, casualty department",
+          question: "How do early warning systems help reduce casualties during storms?"
+        },
+        {
+          id: "victim",
+          lesson: 2,
+          word: "victim",
+          pos: "noun [C]",
+          ipa: "/ˈvɪktɪm/",
+          vi: "Nạn nhân",
+          def: "A person who has been harmed, injured, or killed as the result of a crime, accident, or disaster.",
+          example: "Volunteers distributed blankets and hot meals to the flood victims.",
+          collocations: "disaster victims, innocent victims, support for victims",
+          question: "What do disaster victims need most in the first 48 hours?"
+        },
+        {
+          id: "survivor",
+          lesson: 2,
+          word: "survivor",
+          pos: "noun [C]",
+          ipa: "/səˈvaɪvə/",
+          vi: "Người sống sót",
+          def: "A person who continues to live, especially despite being nearly killed or experiencing great danger.",
+          example: "Rescue teams used sniffer dogs to search for survivors under the rubble.",
+          collocations: "sole survivor, search for survivors, earthquake survivors",
+          question: "What qualities help rescue workers find survivors in difficult conditions?"
+        },
+        {
+          id: "refugee",
+          lesson: 2,
+          word: "refugee",
+          pos: "noun [C]",
+          ipa: "/ˌrefjuˈdʒiː/",
+          vi: "Người tị nạn",
+          def: "A person who has been forced to leave their country or home because there is a war or for political/religious reasons.",
+          example: "International charities set up camps to provide refugees with clean water.",
+          collocations: "refugee camp, war refugees, accept refugees",
+          question: "Why do some people have no choice except to become refugees?"
+        },
+        {
+          id: "migrant",
+          lesson: 2,
+          word: "migrant",
+          pos: "noun [C]",
+          ipa: "/ˈmaɪɡrənt/",
+          vi: "Người di cư",
+          def: "A person who moves from one place to another in order to find work or better living conditions.",
+          example: "Many economic migrants move to large cities in search of steady employment.",
+          collocations: "economic migrant, migrant workers, internal migration",
+          question: "What is the key difference between a refugee and a migrant?"
+        },
+        {
+          id: "injured",
+          lesson: 2,
+          word: "injured",
+          pos: "adjective / noun [pl]",
+          ipa: "/ˈɪndʒəd/",
+          vi: "Bị thương (do tai nạn, thiên tai)",
+          def: "Physically hurt or having an injury, typically from an accident or natural disaster.",
+          example: "Dozens of injured passengers were taken to the nearest hospital by ambulance.",
+          collocations: "seriously injured, slightly injured, treat the injured",
+          question: "How quickly can local hospitals respond when many people are injured?"
+        },
+        {
+          id: "wounded",
+          lesson: 2,
+          word: "wounded",
+          pos: "adjective / noun [pl]",
+          ipa: "/ˈwuːndɪd/",
+          vi: "Bị thương (thường do vũ khí / chiến đấu)",
+          def: "Injured by a weapon, such as a gun or knife, especially in a war or battle.",
+          example: "Field medics worked day and night to care for wounded soldiers.",
+          collocations: "wounded soldiers, care for the wounded, mortally wounded",
+          question: "When should we use 'wounded' instead of 'injured' in English?"
+        },
+        {
+          id: "damage",
+          lesson: 2,
+          word: "damage",
+          pos: "noun [U] & verb",
+          ipa: "/ˈdæmɪdʒ/",
+          vi: "Thiệt hại, hư hại",
+          def: "Physical harm caused to something which makes it less attractive, useful, or valuable.",
+          example: "The storm caused extensive damage to bridges and power lines.",
+          collocations: "cause serious damage, repair damage, extensive damage",
+          question: "What kind of damage do strong winds usually cause in coastal towns?"
+        },
+        {
+          id: "shelter",
+          lesson: 2,
+          word: "shelter",
+          pos: "noun [C/U]",
+          ipa: "/ˈʃeltə/",
+          vi: "Nơi trú ẩn",
+          def: "A structure built to give protection, especially from the weather or from attack.",
+          example: "Schools and community halls were used as temporary shelters during the flood.",
+          collocations: "temporary shelter, emergency shelter, seek shelter",
+          question: "Where can residents find safe shelter when a typhoon approaches?"
+        },
+        {
+          id: "emergency-aid",
+          lesson: 2,
+          word: "emergency aid",
+          pos: "noun [U]",
+          ipa: "/ɪˈmɜːdʒənsi eɪd/",
+          vi: "Viện trợ khẩn cấp",
+          def: "Urgent help such as food, water, medicine, and money sent to an area hit by a disaster.",
+          example: "Several countries sent emergency aid within hours of the earthquake.",
+          collocations: "provide emergency aid, deliver emergency aid, humanitarian aid",
+          question: "How can young people help raise funds for emergency aid?"
+        },
+
+        // LESSON 3: GLOBAL PROBLEMS AND SOLUTIONS (9 additional items; epidemic & explosion cross-referenced)
+        {
+          id: "major-accident",
+          lesson: 3,
+          word: "major accident",
+          pos: "noun [C]",
+          ipa: "/ˈmeɪdʒər ˈæksɪdənt/",
+          vi: "Tai nạn nghiêm trọng",
+          def: "A very serious unexpected event involving transport or industry that causes injury or damage.",
+          example: "Strict safety inspections help prevent major accidents on railways and motorways.",
+          collocations: "prevent a major accident, major industrial accident",
+          question: "What rules can prevent major accidents on busy roads?"
+        },
+        {
+          id: "incident",
+          lesson: 3,
+          word: "incident",
+          pos: "noun [C]",
+          ipa: "/ˈɪnsɪdənt/",
+          vi: "Sự cố, vụ việc",
+          def: "Something that happens, especially something unusual, unpleasant, or dangerous.",
+          example: "The chemical leak was a minor incident, and nobody was harmed.",
+          collocations: "serious incident, isolated incident, report an incident",
+          question: "How is a minor 'incident' different from a 'major accident'?"
+        },
+        {
+          id: "rabies",
+          lesson: 3,
+          word: "rabies",
+          pos: "noun [U]",
+          ipa: "/ˈreɪbiːz/",
+          vi: "Bệnh dại",
+          def: "A serious disease of dogs and other animals that can be passed to humans by a bite.",
+          example: "Vaccinating pet dogs is the most effective way to prevent rabies.",
+          collocations: "rabies vaccination, contract rabies, prevent rabies",
+          question: "What should someone do immediately if they are bitten by a stray dog?"
+        },
+        {
+          id: "malaria",
+          lesson: 3,
+          word: "malaria",
+          pos: "noun [U]",
+          ipa: "/məˈleəriə/",
+          vi: "Bệnh sốt rét",
+          def: "A serious disease that causes fever and shivering, spread by the bite of certain mosquitoes.",
+          example: "Sleeping under mosquito nets greatly reduces the risk of malaria.",
+          collocations: "malaria prevention, anti-malaria tablets, spread malaria",
+          question: "How can communities control mosquitoes to stop malaria?"
+        },
+        {
+          id: "aids",
+          lesson: 3,
+          word: "AIDS",
+          pos: "noun [U]",
+          ipa: "/eɪdz/",
+          vi: "Hội chứng suy giảm miễn dịch mắc phải",
+          def: "Acquired Immune Deficiency Syndrome, a serious medical condition caused by the HIV virus.",
+          example: "Public health education and modern medicine have improved lives for people affected by HIV/AIDS.",
+          collocations: "HIV/AIDS awareness, AIDS research, prevent transmission",
+          question: "Why is public health education so important in fighting HIV/AIDS?"
+        },
+        {
+          id: "cholera",
+          lesson: 3,
+          word: "cholera",
+          pos: "noun [U]",
+          ipa: "/ˈkɒlərə/",
+          vi: "Bệnh tả",
+          def: "A serious infection of the bowels caused by drinking infected water or eating infected food.",
+          example: "Cholera outbreaks often occur after floods when clean drinking water is scarce.",
+          collocations: "cholera outbreak, contaminated water, prevent cholera",
+          question: "Why does cholera often spread quickly after severe flooding?"
+        },
+        {
+          id: "typhoid",
+          lesson: 3,
+          word: "typhoid",
+          pos: "noun [U]",
+          ipa: "/ˈtaɪfɔɪd/",
+          vi: "Bệnh thương hàn",
+          def: "A serious infectious disease that produces fever and is caused by bacteria in dirty water or food.",
+          example: "Travellers are often advised to get vaccinated against typhoid before visiting remote areas.",
+          collocations: "typhoid fever, typhoid vaccine, waterborne diseases",
+          question: "How do clean water systems protect communities from cholera and typhoid?"
+        }
+      ];
+
+      /* ----------------------------------------------------------------------
+         2. MODULES / LESSONS METADATA
+         ---------------------------------------------------------------------- */
+      const LESSONS_META = [
+        { id: "overview", num: "0", shortTitle: "Course Overview", fullTitle: "Unit 13 – Global Problems: Course Overview" },
+        { id: "lesson1", num: "1", shortTitle: "Talking about Disasters", fullTitle: "Lesson 1 – Talking about Disasters" },
+        { id: "lesson2", num: "2", shortTitle: "People & Consequences", fullTitle: "Lesson 2 – People and Consequences" },
+        { id: "lesson3", num: "3", shortTitle: "Global Problems & Solutions", fullTitle: "Lesson 3 – Global Problems and Solutions" },
+        { id: "lesson4", num: "4", shortTitle: "Functional Language", fullTitle: "Lesson 4 – Functional Language in Real Communication" },
+        { id: "speaking", num: "5", shortTitle: "Speaking Practice", fullTitle: "Interactive Speaking Studio (Levels 1–3)" },
+        { id: "project", num: "6", shortTitle: "Final Speaking Project", fullTitle: "Final Speaking Project (B1–B2 Role-Play)" },
+        { id: "vocab", num: "7", shortTitle: "Vocabulary Review", fullTitle: "Vocabulary Flashcards & Contextual Exercises" }
+      ];
+
+      /* ----------------------------------------------------------------------
+         3. DIALOGUES DATA (With Highlighted Expressions & Vietnamese)
+         ---------------------------------------------------------------------- */
+      const DIALOGUES = {
+        lesson1: {
+          title: "Everyday Conversation – Experiencing a Natural Disaster",
+          context: "Situation: Two friends, Anna and Ben, are talking about natural disasters.",
+          lines: [
+            {
+              speaker: "A",
+              name: "Anna",
+              en: "Have you ever experienced a <mark>natural disaster</mark>?",
+              vi: "Cậu đã bao giờ trải qua một thảm họa thiên nhiên chưa?"
+            },
+            {
+              speaker: "B",
+              name: "Ben",
+              en: "Yes, I have. <mark>There was a</mark> serious <mark>flood</mark> in my hometown when I was younger.",
+              vi: "Rồi, mình từng trải qua. Đã có một trận lũ lụt nghiêm trọng ở quê mình hồi mình còn nhỏ."
+            },
+            {
+              speaker: "A",
+              name: "Anna",
+              en: "Really? <mark>What exactly happened?</mark>",
+              vi: "Thật sao? Chính xác thì chuyện gì đã xảy ra vậy?"
+            },
+            {
+              speaker: "B",
+              name: "Ben",
+              en: "It rained heavily for several days, and the rising water flooded many streets. The disaster <mark>resulted in</mark> serious transport disruption.",
+              vi: "Trời mưa lớn suốt nhiều ngày, và nước dâng cao làm ngập nhiều tuyến phố. Thảm họa đó đã dẫn đến gián đoạn giao thông nghiêm trọng."
+            },
+            {
+              speaker: "A",
+              name: "Anna",
+              en: "<mark>That's terrible!</mark> Did the flood damage your house?",
+              vi: "Nghe thật kinh khủng! Trận lũ có làm hư hại nhà cậu không?"
+            },
+            {
+              speaker: "B",
+              name: "Ben",
+              en: "Fortunately, our house wasn't badly damaged, although several neighbours <mark>suffered from</mark> power cuts and lost their belongings.",
+              vi: "May mắn là nhà mình không bị hư hại nặng, mặc dù vài người hàng xóm bị mất điện và mất đồ đạc."
+            },
+            {
+              speaker: "A",
+              name: "Anna",
+              en: "I see. How did local people deal with the situation?",
+              vi: "Mình hiểu rồi. Người dân địa phương đã xoay xở với tình huống đó như thế nào?"
+            },
+            {
+              speaker: "B",
+              name: "Ben",
+              en: "Local authorities and volunteers quickly provided clean water, food, and emergency assistance.",
+              vi: "Chính quyền địa phương và các tình nguyện viên đã nhanh chóng cung cấp nước sạch, thực phẩm và hỗ trợ khẩn cấp."
+            }
+          ],
+          cloze: {
+            instruction: "Complete the short news report using the correct speaking structures from Lesson 1:",
+            sentences: [
+              {
+                prefix: "1. Last October, a powerful typhoon ",
+                options: ["swept through", "was caused by", "suffered from"],
+                answer: "swept through",
+                suffix: " the central coastline."
+              },
+              {
+                prefix: "2. According to experts, the landslide ",
+                options: ["resulted in", "was caused by", "happened in"],
+                answer: "was caused by",
+                suffix: " three days of continuous heavy rainfall."
+              },
+              {
+                prefix: "3. The prolonged drought ",
+                options: ["there was a", "resulted in", "swept through"],
+                answer: "resulted in",
+                suffix: " severe water shortages for local farmers."
+              }
+            ]
+          }
+        },
+        lesson2: {
+          title: "Conversation – Helping Disaster Victims",
+          context: "Situation: Two university students are discussing news of an earthquake and humanitarian aid.",
+          lines: [
+            {
+              speaker: "A",
+              name: "Clara",
+              en: "Did you hear about the <mark>earthquake</mark> that happened in that region last night?",
+              vi: "Cậu có nghe tin về trận động đất xảy ra ở khu vực đó tối qua không?"
+            },
+            {
+              speaker: "B",
+              name: "David",
+              en: "Yes, I saw it on the news. Many people were <mark>injured</mark> and several older buildings collapsed.",
+              vi: "Có, mình xem trên bản tin rồi. Nhiều người bị thương và vài tòa nhà cũ đã bị sập."
+            },
+            {
+              speaker: "A",
+              name: "Clara",
+              en: "<mark>I'm sorry to hear that.</mark> Were there many <mark>survivors</mark>?",
+              vi: "Mình rất lấy làm tiếc khi nghe tin đó. Có nhiều người sống sót không?"
+            },
+            {
+              speaker: "B",
+              name: "David",
+              en: "Yes, thankfully. Rescue workers managed to pull dozens of survivors from the rubble, which kept the number of <mark>casualties</mark> lower than feared.",
+              vi: "May mắn là có. Lực lượng cứu hộ đã đưa được hàng chục người sống sót ra khỏi đống đổ nát, giúp giảm số thương vong so với lo ngại ban đầu."
+            },
+            {
+              speaker: "A",
+              name: "Clara",
+              en: "What do the <mark>victims</mark> need most right now?",
+              vi: "Các nạn nhân đang cần gì nhất vào lúc này?"
+            },
+            {
+              speaker: "B",
+              name: "David",
+              en: "They urgently need clean drinking water, medical supplies, and temporary <mark>shelter</mark>.",
+              vi: "Họ đang rất cần nước uống sạch, vật tư y tế và nơi trú ẩn tạm thời."
+            },
+            {
+              speaker: "A",
+              name: "Clara",
+              en: "<mark>Is there anything we can do?</mark> How can students like us help?",
+              vi: "Chúng mình có thể làm gì không? Sinh viên như tụi mình có thể giúp bằng cách nào?"
+            },
+            {
+              speaker: "B",
+              name: "David",
+              en: "We can donate to trusted charities sending <mark>emergency aid</mark> and raise awareness on campus.",
+              vi: "Chúng mình có thể quyên góp cho các tổ chức từ thiện uy tín đang gửi viện trợ khẩn cấp và nâng cao nhận thức trong trường."
+            }
+          ],
+          cloze: {
+            instruction: "Choose the most accurate word in each humanitarian context:",
+            sentences: [
+              {
+                prefix: "1. After the building collapsed, rescue teams searched all night for ",
+                options: ["migrants", "survivors", "wounded"],
+                answer: "survivors",
+                suffix: "."
+              },
+              {
+                prefix: "2. Families whose homes were destroyed are staying in a school used as a temporary ",
+                options: ["shelter", "damage", "casualty"],
+                answer: "shelter",
+                suffix: "."
+              },
+              {
+                prefix: "3. People forced to flee their country because of civil war are known as ",
+                options: ["migrants", "refugees", "typhoons"],
+                answer: "refugees",
+                suffix: "."
+              }
+            ]
+          }
+        },
+        lesson3: {
+          title: "Conversation – Solving Global Problems",
+          context: "Situation: Liam and Mai are discussing global health and environmental challenges.",
+          lines: [
+            {
+              speaker: "A",
+              name: "Liam",
+              en: "What do you think is one of the biggest global problems today?",
+              vi: "Cậu nghĩ đâu là một trong những vấn đề toàn cầu lớn nhất hiện nay?"
+            },
+            {
+              speaker: "B",
+              name: "Mai",
+              en: "<mark>From my perspective,</mark> infectious <mark>epidemics</mark> and climate-related disasters are among the most serious threats.",
+              vi: "Theo góc nhìn của mình, các dịch bệnh truyền nhiễm và thảm họa liên quan đến biến đổi khí hậu nằm trong số những mối đe dọa nghiêm trọng nhất."
+            },
+            {
+              speaker: "A",
+              name: "Liam",
+              en: "Why do you think epidemics are still so dangerous?",
+              vi: "Tại sao cậu nghĩ dịch bệnh vẫn nguy hiểm đến vậy?"
+            },
+            {
+              speaker: "B",
+              name: "Mai",
+              en: "<mark>One of the main reasons is that</mark> diseases like <mark>malaria</mark> or <mark>cholera</mark> can spread rapidly when communities lack clean water and healthcare.",
+              vi: "Một trong những lý do chính là các bệnh như sốt rét hoặc bệnh tả có thể lây lan nhanh chóng khi cộng đồng thiếu nước sạch và chăm sóc y tế."
+            },
+            {
+              speaker: "A",
+              name: "Liam",
+              en: "What should governments do to tackle these issues?",
+              vi: "Chính phủ nên làm gì để giải quyết những vấn đề này?"
+            },
+            {
+              speaker: "B",
+              name: "Mai",
+              en: "<mark>Governments should</mark> invest in clean water infrastructure, vaccination programmes, and better public hospitals.",
+              vi: "Chính phủ nên đầu tư vào cơ sở hạ tầng nước sạch, các chương trình tiêm chủng và bệnh viện công tốt hơn."
+            },
+            {
+              speaker: "A",
+              name: "Liam",
+              en: "<mark>I completely agree.</mark> Do you think ordinary individuals can also make a difference?",
+              vi: "Mình hoàn toàn đồng ý. Cậu có nghĩ những cá nhân bình thường cũng có thể tạo ra sự khác biệt không?"
+            },
+            {
+              speaker: "B",
+              name: "Mai",
+              en: "Definitely. <mark>We need to take action to</mark> protect our local environment, practise good hygiene, and support public health campaigns.",
+              vi: "Chắc chắn rồi. Chúng ta cần hành động để bảo vệ môi trường địa phương, giữ vệ sinh tốt và ủng hộ các chiến dịch y tế công cộng."
+            }
+          ],
+          cloze: {
+            instruction: "Complete the discussion using linking and solution phrases:",
+            sentences: [
+              {
+                prefix: "1. Clean water systems are vital; ",
+                options: ["as a result,", "this is mainly because", "people should avoid"],
+                answer: "this is mainly because",
+                suffix: " waterborne diseases like cholera spread through contaminated water."
+              },
+              {
+                prefix: "2. ",
+                options: ["Governments should", "As a result,", "I'm sorry to hear"],
+                answer: "Governments should",
+                suffix: " fund free vaccination programmes to prevent rabies and typhoid."
+              },
+              {
+                prefix: "3. Many cities have improved drainage systems; ",
+                options: ["as a result,", "this is mainly because", "what happened"],
+                answer: "as a result,",
+                suffix: " flash floods cause far less damage than before."
+              }
+            ]
+          }
+        }
+      };
+
+      /* ----------------------------------------------------------------------
+         4. FUNCTIONAL LANGUAGE DATA
+         ---------------------------------------------------------------------- */
+      const FUNCTIONAL_GROUPS = [
+        {
+          category: "1. Expressing Concern & Sympathy",
+          vi: "Bày tỏ sự lo ngại và cảm thông",
+          phrases: [
+            "That's terrible!",
+            "That's really unfortunate.",
+            "I'm sorry to hear that.",
+            "How awful for the local residents!"
+          ],
+          miniDialogue: [
+            { who: "A", text: "Over two hundred families had to leave their homes because of the landslide." },
+            { who: "B", text: "That's really unfortunate. I'm sorry to hear that—I hope everyone is safe." }
+          ]
+        },
+        {
+          category: "2. Asking for Details & Consequences",
+          vi: "Hỏi thông tin chi tiết và mức độ thiệt hại",
+          phrases: [
+            "What exactly happened?",
+            "How badly was the area affected?",
+            "Were there any survivors?",
+            "How many casualties were reported?"
+          ],
+          miniDialogue: [
+            { who: "A", text: "A tropical storm hit the island yesterday evening." },
+            { who: "B", text: "How badly was the area affected? Did it cause much structural damage?" }
+          ]
+        },
+        {
+          category: "3. Giving Advice & Offering Help",
+          vi: "Đưa ra lời khuyên và đề nghị giúp đỡ",
+          phrases: [
+            "People should be more careful.",
+            "Governments should take effective measures.",
+            "We need to raise public awareness.",
+            "Is there anything we can do?"
+          ],
+          miniDialogue: [
+            { who: "A", text: "The local shelter is running low on warm clothes and bottled water." },
+            { who: "B", text: "Is there anything we can do? We could organise a collection at our university." }
+          ]
+        },
+        {
+          category: "4. Expressing Opinions (B1–B2)",
+          vi: "Nêu quan điểm cá nhân một cách tự nhiên",
+          phrases: [
+            "From my perspective,...",
+            "I strongly believe that...",
+            "One of the main reasons is that...",
+            "As far as I'm concerned,..."
+          ],
+          miniDialogue: [
+            { who: "A", text: "Do you think climate education should be compulsory in schools?" },
+            { who: "B", text: "From my perspective, yes. I strongly believe that early awareness leads to better habits." }
+          ]
+        },
+        {
+          category: "5. Agreeing & Polite Disagreement",
+          vi: "Đồng tình và phản biện lịch sự",
+          phrases: [
+            "I completely agree.",
+            "That's a good point.",
+            "I see your point, but...",
+            "I don't entirely agree with that."
+          ],
+          miniDialogue: [
+            { who: "A", text: "Only international organisations can solve global epidemics." },
+            { who: "B", text: "I see your point, but local communities also play a crucial role in prevention." }
+          ]
+        }
+      ];
+
+      /* ----------------------------------------------------------------------
+         5. SPEAKING PROMPTS (3 PROGRESSIVE LEVELS)
+         ---------------------------------------------------------------------- */
+      const SPEAKING_LEVELS = {
+        level1: {
+          title: "Level 1 – Guided Speaking (B1 Foundation)",
+          desc: "Use the vocabulary hints and sentence starters to build clear, accurate spoken answers.",
+          prompts: [
+            {
+              q: "1. Have you ever experienced or heard about a natural disaster in your country?",
+              hints: ["flood", "typhoon", "heavy rain", "damage"],
+              starter: "Yes, I remember when there was a serious... It happened in... and caused...",
+              model: "Yes, I remember when there was a serious flood in central Vietnam two years ago. It happened in October after several days of heavy rain. Fortunately, my family was safe, but the flood resulted in serious damage to roads and local farms."
+            },
+            {
+              q: "2. What natural disasters are most common in Vietnam, and when do they happen?",
+              hints: ["typhoon", "flood", "landslide", "drought"],
+              starter: "In Vietnam, the most common natural disasters are... They usually occur during...",
+              model: "In Vietnam, the most common natural disasters are typhoons, floods, and landslides. They usually occur during the rainy season between July and November, especially in coastal and mountainous provinces."
+            },
+            {
+              q: "3. What do disaster victims need most immediately after an earthquake or flood?",
+              hints: ["victim", "temporary shelter", "emergency aid", "clean water"],
+              starter: "Right after a disaster, victims urgently need... because...",
+              model: "Right after a disaster, victims urgently need clean drinking water, food, medicine, and temporary shelter because their homes and local shops may be destroyed or flooded."
+            },
+            {
+              q: "4. How can families prepare their homes before a strong typhoon arrives?",
+              hints: ["typhoon", "shelter", "casualty", "emergency aid"],
+              starter: "Before a typhoon arrives, families should... In addition, they need to...",
+              model: "Before a typhoon arrives, families should strengthen their roofs and windows, store clean water and dry food, and prepare torches. In addition, they need to follow weather warnings and move to a safe shelter if necessary."
+            }
+          ]
+        },
+        level2: {
+          title: "Level 2 – Independent Speaking (B1+ Fluency)",
+          desc: "Aim for 3–5 connected sentences without reading a script. Use vocabulary suggestions naturally.",
+          prompts: [
+            {
+              q: "1. What is the difference between a refugee and a migrant? Give an example of each.",
+              hints: ["refugee", "migrant", "civil war", "living conditions"],
+              starter: "Think about why each person leaves their home (forced by danger vs. seeking work).",
+              model: "The main difference is the reason they leave home. A refugee is forced to flee their country because of war, civil war, or serious danger to their life. In contrast, a migrant usually chooses to move to another city or country to find better work or living conditions."
+            },
+            {
+              q: "2. How can young people and students help communities affected by natural disasters?",
+              hints: ["emergency aid", "victim", "raise awareness", "volunteer"],
+              starter: "Consider financial donations, practical supplies, and social media awareness.",
+              model: "Young people can contribute in several practical ways. For instance, students can donate money, clothes, or essential supplies through trusted charities that deliver emergency aid. Moreover, they can use social media responsibly to share accurate safety updates and raise awareness."
+            },
+            {
+              q: "3. Why do diseases like cholera and malaria remain serious problems in some regions?",
+              hints: ["epidemic", "cholera", "malaria", "contaminated water"],
+              starter: "Connect living conditions, climate, and healthcare infrastructure.",
+              model: "Diseases like cholera and malaria remain serious primarily because of poverty and weak healthcare systems. For example, cholera spreads rapidly after floods when clean water is unavailable, while malaria is common in warm regions where people lack mosquito nets and medical treatment."
+            },
+            {
+              q: "4. What causes landslides in mountainous areas, and how can they be prevented?",
+              hints: ["landslide", "was caused by", "deforestation", "resulted in"],
+              starter: "Mention heavy rainfall, cutting down trees, and early warning systems.",
+              model: "Landslides are usually caused by prolonged heavy rain combined with deforestation on steep hills. When trees are cut down, the soil becomes loose and washes away easily. To prevent this, governments should protect mountain forests and build stronger drainage systems."
+            }
+          ]
+        },
+        level3: {
+          title: "Level 3 – B2 Discussion (Extended Argumentation)",
+          desc: "Speak for 1–2 minutes. Structure your response with a clear opinion, reasons, examples, and solutions.",
+          prompts: [
+            {
+              q: "1. 'Preventing natural disasters is impossible, so governments should focus mainly on emergency response rather than prevention.' To what extent do you agree?",
+              hints: ["From my perspective", "early warning", "casualties", "invest in prevention"],
+              starter: "Structure: Acknowledge the point -> Present counter-argument -> Give examples -> Conclude.",
+              model: "I don't entirely agree with that statement. While it is true that we cannot stop an earthquake or a typhoon from forming, investing in prevention dramatically reduces casualties and economic damage. For example, stronger flood defences, strict building regulations, and early warning systems save thousands of lives before emergency aid is even needed. Therefore, governments must balance both prevention and rapid response."
+            },
+            {
+              q: "2. What are the biggest global health and environmental challenges facing your generation, and what actions should be taken?",
+              hints: ["I strongly believe that", "epidemic", "climate change", "public awareness"],
+              starter: "Structure: Identify 2 major challenges -> Explain consequences -> Propose government & individual solutions.",
+              model: "From my perspective, climate-driven natural disasters and global epidemics are the two greatest challenges facing my generation. Extreme weather destroys crops and forces people to become climate refugees, while infectious diseases can disrupt entire economies. To tackle this, governments should invest in green energy and public healthcare, while individuals should reduce waste and follow scientific health advice."
+            },
+            {
+              q: "3. Should wealthy nations be legally required to provide emergency aid and accept refugees from disaster-hit or war-torn regions?",
+              hints: ["As far as I'm concerned", "humanitarian", "refugees", "emergency aid"],
+              starter: "Structure: State position -> Discuss moral & practical aspects -> Suggest international cooperation.",
+              model: "As far as I'm concerned, wealthy countries have a strong moral responsibility to provide emergency aid and support refugees. When a nation suffers from a devastating civil war or famine, international solidarity is essential to save lives. At the same time, international organisations should coordinate this support fairly so that neighbouring countries do not carry the entire burden alone."
+            }
+          ]
+        }
+      };
+
+      /* ----------------------------------------------------------------------
+         6. CONTEXTUAL VOCABULARY QUIZZES (5 TYPES)
+         ---------------------------------------------------------------------- */
+      const QUIZZES = {
+        mcq: [
+          {
+            q: "1. A violent storm with very strong circular winds that sweeps across land is called a ______.",
+            options: ["drought", "tornado", "famine", "cholera"],
+            answer: "tornado",
+            explain: "A tornado is a violent storm with strong winds moving in a circle."
+          },
+          {
+            q: "2. Which word specifically describes people hurt by weapons during a war or battle?",
+            options: ["injured", "migrants", "wounded", "survivors"],
+            answer: "wounded",
+            explain: "'Wounded' is typically used for injuries caused by weapons in combat, whereas 'injured' is used for accidents and disasters."
+          },
+          {
+            q: "3. After six months without rain, the region suffered from a severe ______.",
+            options: ["drought", "eruption", "landslide", "typhoid"],
+            answer: "drought",
+            explain: "A drought is a prolonged period with little or no rainfall."
+          },
+          {
+            q: "4. Hospitals and charities sent ______ containing medicine, tents, and clean water.",
+            options: ["civil war", "emergency aid", "casualties", "incidents"],
+            answer: "emergency aid",
+            explain: "Emergency aid refers to urgent relief supplies sent immediately after a crisis."
+          }
+        ],
+        matching: [
+          {
+            id: "m1",
+            definition: "A person forced to flee their country due to war or persecution",
+            answer: "refugee"
+          },
+          {
+            id: "m2",
+            definition: "A person who stays alive after a life-threatening disaster",
+            answer: "survivor"
+          },
+          {
+            id: "m3",
+            definition: "A serious waterborne bacterial infection common after floods",
+            answer: "cholera"
+          },
+          {
+            id: "m4",
+            definition: "A mass of earth and rock sliding down a mountain slope",
+            answer: "landslide"
+          }
+        ],
+        gapFill: [
+          {
+            id: "g1",
+            before: "The volcanic ",
+            after: " covered nearby villages in thick grey ash.",
+            options: ["eruption", "malaria", "shelter"],
+            answer: "eruption"
+          },
+          {
+            id: "g2",
+            before: "Community centres were opened as temporary ",
+            after: " for families whose homes were flooded.",
+            options: ["shelters", "explosions", "casualties"],
+            answer: "shelters"
+          },
+          {
+            id: "g3",
+            before: "Vaccinating domestic dogs is the best way to prevent ",
+            after: ".",
+            options: ["rabies", "famine", "typhoon"],
+            answer: "rabies"
+          }
+        ],
+        collocations: [
+          {
+            q: "1. Choose the natural collocation: 'The storm ______ serious damage to the coastal bridge.'",
+            options: ["made", "caused", "did", "built"],
+            answer: "caused",
+            explain: "In British English, we say 'cause damage' or 'result in damage' (not 'make damage')."
+          },
+          {
+            q: "2. Choose the natural collocation: 'Governments need to ______ public awareness about disease prevention.'",
+            options: ["rise", "raise", "lift", "grow"],
+            answer: "raise",
+            explain: "'Raise public awareness' is a key B1–B2 collocation."
+          },
+          {
+            q: "3. Choose the natural collocation: 'Rescue workers searched through the night for ______.'",
+            options: ["survivors", "wounds", "droughts", "incidents"],
+            answer: "survivors",
+            explain: "'Search for survivors' is standard natural phrasing after earthquakes or collapses."
+          }
+        ]
+      };
+
+      /* ----------------------------------------------------------------------
+         7. APPLICATION STATE & LOCALSTORAGE PERSISTENCE
+         ---------------------------------------------------------------------- */
+      const STORAGE_KEY = "unit13_global_problems_state_v1";
+
+      const defaultState = {
+        currentLesson: "overview",
+        completedLessons: {},
+        vocabStatus: {}, // { [wordId]: "known" | "practice" }
+        notes: {},       // { [lessonId]: string }
+        checklist: {},   // { [itemIndex]: boolean }
+        speakingLevel: "level1",
+        flashcardFilter: "all", // "all" | "practice" | "known"
+        flashcardIndex: 0,
+        flashcardFlipped: false,
+        vocabOrder: VOCABULARY_DB.map(v => v.id),
+        dialogueState: {
+          hideVi: false,
+          hideRole: "none" // "none" | "A" | "B"
+        }
+      };
+
+      let appState = loadState();
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return JSON.parse(JSON.stringify(defaultState));
+          const parsed = JSON.parse(raw);
+          return {
+            ...JSON.parse(JSON.stringify(defaultState)),
+            ...parsed,
+            dialogueState: { ...defaultState.dialogueState, ...(parsed.dialogueState || {}) }
+          };
+        } catch (err) {
+          console.warn("Could not load saved state:", err);
+          return JSON.parse(JSON.stringify(defaultState));
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+        } catch (err) {
+          console.warn("Could not save state:", err);
+        }
+        updateProgressIndicators();
+      }
+
+      /* ----------------------------------------------------------------------
+         8. SPEAKING TIMER STATE
+         ---------------------------------------------------------------------- */
+      let timerSeconds = 0;
+      let timerInterval = null;
+
+      function formatTime(sec) {
+        const m = String(Math.floor(sec / 60)).padStart(2, "0");
+        const s = String(sec % 60).padStart(2, "0");
+        return `${m}:${s}`;
+      }
+
+      function startSpeakingTimer() {
+        if (timerInterval) return;
+        timerInterval = setInterval(() => {
+          timerSeconds++;
+          const el = document.getElementById("speakingTimerDisplay");
+          if (el) el.textContent = formatTime(timerSeconds);
+        }, 1000);
+      }
+
+      function pauseSpeakingTimer() {
+        if (timerInterval) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+        }
+      }
+
+      function resetSpeakingTimer() {
+        pauseSpeakingTimer();
+        timerSeconds = 0;
+        const el = document.getElementById("speakingTimerDisplay");
+        if (el) el.textContent = "00:00";
+      }
+
+      /* ----------------------------------------------------------------------
+         9. UI RENDERING HELPERS
+         ---------------------------------------------------------------------- */
+      function getVocabByLesson(lessonNum) {
+        if (lessonNum === 3) {
+          // Include lesson 3 items plus epidemic & explosion from lesson 1 for full curriculum accuracy
+          const extra = VOCABULARY_DB.filter(v => v.id === "epidemic" || v.id === "explosion" || v.id === "war" || v.id === "civil-war");
+          const own = VOCABULARY_DB.filter(v => v.lesson === 3);
+          return [...extra, ...own];
+        }
+        return VOCABULARY_DB.filter(v => v.lesson === lessonNum);
+      }
+
+      function updateProgressIndicators() {
+        const totalLessons = LESSONS_META.length;
+        const doneLessons = LESSONS_META.filter(l => appState.completedLessons[l.id]).length;
+        const knownCount = Object.values(appState.vocabStatus).filter(s => s === "known").length;
+        const practiceCount = Object.values(appState.vocabStatus).filter(s => s === "practice").length;
+
+        const lessonRatio = doneLessons / totalLessons;
+        const vocabRatio = knownCount / VOCABULARY_DB.length;
+        const overallPercent = Math.round(((lessonRatio * 0.6) + (vocabRatio * 0.4)) * 100);
+
+        const topPct = document.getElementById("topProgressPercent");
+        const topFill = document.getElementById("topProgressFill");
+        if (topPct) topPct.textContent = `${overallPercent}%`;
+        if (topFill) topFill.style.width = `${overallPercent}%`;
+
+        const sideLessons = document.getElementById("sideLessonsStat");
+        const sideVocab = document.getElementById("sideVocabStat");
+        const sidePractice = document.getElementById("sidePracticeStat");
+        if (sideLessons) sideLessons.textContent = `${doneLessons} / ${totalLessons}`;
+        if (sideVocab) sideVocab.textContent = `${knownCount} / ${VOCABULARY_DB.length}`;
+        if (sidePractice) sidePractice.textContent = `${practiceCount} words`;
+
+        renderSidebar();
+      }
+
+      function renderSidebar() {
+        const listEl = document.getElementById("sidebarNavList");
+        if (!listEl) return;
+
+        listEl.innerHTML = LESSONS_META.map(item => {
+          const isActive = appState.currentLesson === item.id;
+          const isDone = !!appState.completedLessons[item.id];
+          return `
+            <li>
+              <button class="nav-item-btn ${isActive ? "active" : ""}" data-nav-id="${item.id}">
+                <span class="nav-item-left">
+                  <span class="nav-num">${item.num}</span>
+                  <span class="nav-title-text">${item.shortTitle}</span>
+                </span>
+                ${isDone ? `<span class="nav-check" title="Completed">✓</span>` : ""}
+              </button>
+            </li>
+          `;
+        }).join("");
+      }
+
+      function renderVocabCardsGrid(vocabItems) {
+        return `
+          <div class="vocab-list-grid">
+            ${vocabItems.map(v => {
+              const st = appState.vocabStatus[v.id] || "";
+              const badgeClass = st === "known" ? "known" : (st === "practice" ? "practice" : "");
+              const badgeText = st === "known" ? "✓ Known" : (st === "practice" ? "↻ Practice" : "Mark Status");
+              return `
+                <div class="vocab-entry">
+                  <div>
+                    <div class="vocab-entry-top">
+                      <div>
+                        <span class="vocab-word">${v.word}</span>
+                        <span class="vocab-pos">${v.pos}</span>
+                        <div><span class="vocab-ipa">${v.ipa}</span></div>
+                      </div>
+                      <button class="status-chip ${badgeClass}" data-toggle-vocab="${v.id}" title="Click to cycle status: Unmarked -> Known -> Need Practice">
+                        ${badgeText}
+                      </button>
+                    </div>
+                    <div class="vocab-vi" style="margin-top:0.45rem;">${v.vi}</div>
+                    <p class="vocab-def" style="margin-top:0.2rem;">${v.def}</p>
+                  </div>
+                  <div style="display:flex; flex-direction:column; gap:0.45rem;">
+                    <div class="vocab-example"><strong>Example:</strong> “${v.example}”</div>
+                    <div class="vocab-colloc"><strong>Collocations:</strong> ${v.collocations}</div>
+                    <div class="vocab-q"><strong>Speak:</strong> ${v.question}</div>
+                  </div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        `;
+      }
+
+      function renderDialogueModule(dialogueKey) {
+        const d = DIALOGUES[dialogueKey];
+        if (!d) return "";
+        const { hideVi, hideRole } = appState.dialogueState;
+
+        return `
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title"><span class="section-tag">C</span> ${d.title}</h2>
+              <span class="badge badge-teal">Role-Play &amp; Comprehension</span>
+            </div>
+            <p style="color:var(--text-muted); font-size:0.92rem; margin-bottom:0.85rem;"><strong>${d.context}</strong></p>
+
+            <div class="dialogue-box">
+              <div class="dialogue-controls">
+                <button class="btn btn-sm btn-secondary" data-dialogue-action="toggle-vi">
+                  ${hideVi ? "Show Vietnamese Translations" : "Hide Vietnamese Translations"}
+                </button>
+                <button class="btn btn-sm ${hideRole === "A" ? "btn-primary" : "btn-outline"}" data-dialogue-action="role-A">
+                  ${hideRole === "A" ? "Practising Role A (Lines Hidden)" : "Practise as Speaker A"}
+                </button>
+                <button class="btn btn-sm ${hideRole === "B" ? "btn-primary" : "btn-outline"}" data-dialogue-action="role-B">
+                  ${hideRole === "B" ? "Practising Role B (Lines Hidden)" : "Practise as Speaker B"}
+                </button>
+                ${hideRole !== "none" ? `<button class="btn btn-sm btn-outline" data-dialogue-action="role-none">Show All Lines</button>` : ""}
+              </div>
+
+              <div class="dialogue-lines">
+                ${d.lines.map((line, idx) => {
+                  const isHidden = hideRole === line.speaker;
+                  return `
+                    <div class="d-line ${line.speaker === "B" ? "speaker-b" : "speaker-a"}">
+                      <div class="speaker-avatar">${line.speaker}</div>
+                      <div class="d-bubble">
+                        <div class="d-speaker-name">${line.name} (Speaker ${line.speaker})</div>
+                        <div class="d-en ${isHidden ? "d-hidden-text" : ""}" ${isHidden ? `onclick="this.classList.remove('d-hidden-text')"` : ""}>
+                          ${line.en}
+                        </div>
+                        ${!hideVi ? `<div class="d-vi">${line.vi}</div>` : ""}
+                      </div>
+                    </div>
+                  `;
+                }).join("")}
+              </div>
+            </div>
+
+            <!-- Dialogue Completion Cloze Exercise -->
+            <div style="margin-top:1.25rem; padding-top:1rem; border-top:1px solid var(--border-soft);">
+              <h3 style="font-size:1rem; font-weight:700; margin-bottom:0.5rem; color:var(--primary-dark);">
+                Quick Context Check – Complete the Sentences
+              </h3>
+              <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:0.75rem;">${d.cloze.instruction}</p>
+              <div style="display:flex; flex-direction:column; gap:0.65rem;">
+                ${d.cloze.sentences.map((s, sIdx) => `
+                  <div style="background:var(--bg-subtle); padding:0.7rem 0.9rem; border-radius:8px; border:1px solid var(--border-soft); font-size:0.93rem;">
+                    ${s.prefix}
+                    <select class="cloze-select" data-cloze-group="${dialogueKey}" data-cloze-idx="${sIdx}" data-answer="${s.answer}">
+                      <option value="">-- choose --</option>
+                      ${s.options.map(opt => `<option value="${opt}">${opt}</option>`).join("")}
+                    </select>
+                    ${s.suffix}
+                  </div>
+                `).join("")}
+              </div>
+              <div style="margin-top:0.75rem; display:flex; align-items:center; gap:0.75rem;">
+                <button class="btn btn-sm btn-primary" data-check-cloze="${dialogueKey}">Check Answers</button>
+                <span id="cloze-result-${dialogueKey}" style="font-size:0.86rem; font-weight:600;"></span>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderLessonHeader(lessonId, tagsHtml, title, subtitle) {
+        const isDone = !!appState.completedLessons[lessonId];
+        return `
+          <div class="lesson-hero">
+            <div class="lesson-meta-row">
+              <div class="tag-group">${tagsHtml}</div>
+              <label class="complete-toggle-label">
+                <input type="checkbox" data-complete-lesson="${lessonId}" ${isDone ? "checked" : ""} />
+                <span>${isDone ? "Lesson Completed" : "Mark Lesson Complete"}</span>
+              </label>
+            </div>
+            <h1 class="lesson-title">${title}</h1>
+            <p class="lesson-subtitle">${subtitle}</p>
+          </div>
+        `;
+      }
+
+      function renderNotesAndBottomNav(lessonId) {
+        const currentIdx = LESSONS_META.findIndex(l => l.id === lessonId);
+        const prev = currentIdx > 0 ? LESSONS_META[currentIdx - 1] : null;
+        const next = currentIdx < LESSONS_META.length - 1 ? LESSONS_META[currentIdx + 1] : null;
+        const noteVal = appState.notes[lessonId] || "";
+
+        return `
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">Personal Study Notes &amp; Speaking Ideas</h2>
+              <span class="badge badge-blue">Auto-saved Offline</span>
+            </div>
+            <p style="font-size:0.86rem; color:var(--text-muted); margin-bottom:0.6rem;">
+              Write down useful sentences, personal examples, or new collocations from this session. Your notes are saved automatically in your browser.
+            </p>
+            <textarea class="notes-textarea" data-lesson-note="${lessonId}" placeholder="Type your speaking notes or example sentences here...">${noteVal}</textarea>
+          </div>
+
+          <div class="lesson-bottom-nav">
+            ${prev
+              ? `<button class="btn btn-outline" data-nav-id="${prev.id}">← Previous: ${prev.shortTitle}</button>`
+              : `<div></div>`}
+            ${next
+              ? `<button class="btn btn-primary" data-nav-id="${next.id}">Next: ${next.shortTitle} →</button>`
+              : `<button class="btn btn-success" data-nav-id="overview">Back to Course Overview</button>`}
+          </div>
+        `;
+      }
+
+      /* ----------------------------------------------------------------------
+         10. INDIVIDUAL PAGE RENDERERS
+         ---------------------------------------------------------------------- */
+      function renderOverviewPage() {
+        return `
+          ${renderLessonHeader(
+            "overview",
+            `<span class="badge badge-blue">CEFR B1–B2</span><span class="badge badge-teal">British English</span><span class="badge badge-amber">3 Sessions × 45–60 mins</span>`,
+            "Unit 13 – Global Problems 🌍",
+            "A communicative English textbook designed to turn vocabulary into confident, natural spoken interaction."
+          )}
+
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">1. Course Learning Objectives</h2>
+            </div>
+            <p style="margin-bottom:0.85rem; color:var(--text-muted);">
+              By the end of Unit 13, you will be able to communicate effectively in English to:
+            </p>
+            <ul style="margin-left:1.35rem; display:flex; flex-direction:column; gap:0.45rem;">
+              <li><strong>Name and describe</strong> natural disasters, humanitarian crises, and infectious epidemics using accurate British pronunciation (IPA).</li>
+              <li><strong>Explain causes and consequences</strong> using natural linking structures (<em>was caused by, swept through, resulted in</em>).</li>
+              <li><strong>Describe affected people</strong> accurately, distinguishing key terms such as <em>casualty, victim, survivor, refugee, migrant, injured,</em> and <em>wounded</em>.</li>
+              <li><strong>Give practical advice and propose solutions</strong> for governments, communities, and individuals.</li>
+              <li><strong>Participate in B1–B2 discussions</strong> using functional expressions for sympathy, opinion, agreement, and polite disagreement.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">2. Five-Step Communicative Learning Cycle</h2>
+            </div>
+            <div class="grid-3">
+              <div style="background:var(--bg-pastel); padding:1rem; border-radius:10px;">
+                <div style="font-weight:800; color:var(--primary-dark); margin-bottom:0.25rem;">Step 1 &amp; 2: Learn &amp; Pronounce</div>
+                <p style="font-size:0.88rem; color:var(--text-muted);">Study words with British IPA, Vietnamese meanings, real definitions, and natural collocations.</p>
+              </div>
+              <div style="background:var(--bg-pastel); padding:1rem; border-radius:10px;">
+                <div style="font-weight:800; color:var(--primary-dark); margin-bottom:0.25rem;">Step 3: Use in Context</div>
+                <p style="font-size:0.88rem; color:var(--text-muted);">Practise realistic two-speaker dialogues with hide/reveal role-play and translation toggles.</p>
+              </div>
+              <div style="background:var(--bg-pastel); padding:1rem; border-radius:10px;">
+                <div style="font-weight:800; color:var(--primary-dark); margin-bottom:0.25rem;">Step 4 &amp; 5: Speak &amp; Upgrade</div>
+                <p style="font-size:0.88rem; color:var(--text-muted);">Answer progressively challenging speaking prompts (B1 → B2) with a built-in timer and self-check rubric.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">3. Three-Session Study Plan (45–60 mins / session)</h2>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Session</th>
+                    <th>Focus Modules</th>
+                    <th>Core Speaking Outcome</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Session 1</strong><br><span style="font-size:0.8rem; color:var(--text-light);">45–60 mins</span></td>
+                    <td>Lesson 1: Talking about Disasters</td>
+                    <td>Describe a natural disaster, its causes, and its impact on a town or region.</td>
+                    <td><button class="btn btn-sm btn-secondary" data-nav-id="lesson1">Open Lesson 1</button></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Session 2</strong><br><span style="font-size:0.8rem; color:var(--text-light);">45–60 mins</span></td>
+                    <td>Lesson 2: People &amp; Consequences + Functional Language</td>
+                    <td>Discuss humanitarian aid, distinguish affected groups, and express sympathy.</td>
+                    <td><button class="btn btn-sm btn-secondary" data-nav-id="lesson2">Open Lesson 2</button></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Session 3</strong><br><span style="font-size:0.8rem; color:var(--text-light);">45–60 mins</span></td>
+                    <td>Lesson 3: Global Problems + Final Speaking Project</td>
+                    <td>Debate global diseases and crises, and propose realistic solutions at B2 level.</td>
+                    <td><button class="btn btn-sm btn-secondary" data-nav-id="lesson3">Open Lesson 3</button></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          ${renderNotesAndBottomNav("overview")}
+        `;
+      }
+
+      function renderLesson1Page() {
+        const vocab = getVocabByLesson(1);
+        return `
+          ${renderLessonHeader(
+            "lesson1",
+            `<span class="badge badge-blue">Session 1</span><span class="badge badge-teal">16 Essential Terms</span>`,
+            "Lesson 1 – Talking about Disasters",
+            "Learn how to name natural disasters, explain what caused them, and describe their impact in natural British English."
+          )}
+
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title"><span class="section-tag">A</span> Essential Disaster Vocabulary</h2>
+              <span style="font-size:0.82rem; color:var(--text-muted);">Click status chips to track your mastery</span>
+            </div>
+            ${renderVocabCardsGrid(vocab)}
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title"><span class="section-tag">B</span> Useful Speaking Patterns (Causes &amp; Effects)</h2>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Speaking Pattern</th>
+                    <th>Function</th>
+                    <th>Natural Example Sentence</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>There was a/an...</strong></td>
+                    <td>Introducing a past event</td>
+                    <td><em>There was a</em> serious flood in central Vietnam last October.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>... happened in...</strong></td>
+                    <td>Stating location and time</td>
+                    <td>A powerful earthquake <em>happened in</em> Indonesia early this morning.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>... was caused by...</strong></td>
+                    <td>Explaining the trigger / cause</td>
+                    <td>The landslide <em>was caused by</em> three days of continuous heavy rain.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>... swept through...</strong></td>
+                    <td>Describing rapid movement</td>
+                    <td>A destructive tornado <em>swept through</em> the coastal town in minutes.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>... resulted in...</strong></td>
+                    <td>Describing consequences</td>
+                    <td>The prolonged drought <em>resulted in</em> severe water shortages.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>... suffered from...</strong></td>
+                    <td>Describing hardship experienced</td>
+                    <td>Thousands of residents <em>suffered from</em> power cuts and food shortages.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          ${renderDialogueModule("lesson1")}
+
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title"><span class="section-tag">D</span> Speaking Practice – Session 1</h2>
+              <span class="badge badge-amber">Challenge: Use ≥ 5 new words</span>
+            </div>
+            <p style="margin-bottom:0.8rem; color:var(--text-muted);">
+              Practise answering these questions out loud without reading the dialogue above:
+            </p>
+            <ol style="margin-left:1.35rem; display:flex; flex-direction:column; gap:0.55rem;">
+              <li>Have you ever experienced a natural disaster? What happened?</li>
+              <li>What natural disasters are common in Vietnam?</li>
+              <li>What usually causes floods and landslides in your area?</li>
+              <li>How can local communities prepare before a typhoon arrives?</li>
+              <li>Which natural disaster do you think is the most dangerous, and why?</li>
+            </ol>
+            <div style="margin-top:1rem;">
+              <button class="btn btn-secondary btn-sm" data-nav-id="speaking">Open Guided Speaking Studio with Timer →</button>
+            </div>
+          </div>
+
+          ${renderNotesAndBottomNav("lesson1")}
+        `;
+      }
+
+      function renderLesson2Page() {
+        const vocab = getVocabByLesson(2);
+        return `
+          ${renderLessonHeader(
+            "lesson2",
+            `<span class="badge badge-blue">Session 2</span><span class="badge badge-teal">10 Humanitarian Terms</span>`,
+            "Lesson 2 – People and Consequences",
+            "Discuss the human impact of disasters, distinguish similar terms accurately, and talk about emergency relief."
+          )}
+
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title"><span class="section-tag">A</span> Vocabulary – People &amp; Impact</h2>
+            </div>
+            ${renderVocabCardsGrid(vocab)}
+
+            <div class="callout-box" style="margin-top:1.25rem;">
+              <div class="callout-title">Key Vocabulary Nuances (B1 → B2 Accuracy)</div>
+              <ul style="margin-left:1.25rem; font-size:0.9rem; display:flex; flex-direction:column; gap:0.4rem;">
+                <li><strong>Injured vs. Wounded:</strong> Use <em>injured</em> for physical harm from accidents or natural disasters (e.g., <em>injured in an earthquake</em>). Use <em>wounded</em> for injuries caused by weapons in war or fighting (e.g., <em>wounded soldiers</em>).</li>
+                <li><strong>Refugee vs. Migrant:</strong> A <em>refugee</em> is forced to leave their home or country to escape war or persecution. A <em>migrant</em> moves primarily to find better work, education, or living conditions.</li>
+                <li><strong>Casualty vs. Victim:</strong> <em>Casualties</em> is a formal news term counting both dead and injured people together. <em>Victims</em> refers more broadly to anyone harmed or affected by a disaster.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title"><span class="section-tag">B</span> Useful Humanitarian Expressions</h2>
+            </div>
+            <div class="grid-2">
+              <div style="background:var(--bg-subtle); padding:0.85rem; border-radius:8px; border:1px solid var(--border-soft);">
+                • Many people <strong>lost their homes</strong> in the floods.<br>
+                • Hundreds of residents <strong>were injured</strong> when the roof collapsed.<br>
+                • Rescue workers <strong>helped the survivors</strong> reach safety.
+              </div>
+              <div style="background:var(--bg-subtle); padding:0.85rem; border-radius:8px; border:1px solid var(--border-soft);">
+                • The victims <strong>urgently need food and clean water</strong>.<br>
+                • Refugees are <strong>looking for safety and temporary shelter</strong>.<br>
+                • The government <strong>provided emergency aid</strong> immediately.
+              </div>
+            </div>
+          </div>
+
+          ${renderDialogueModule("lesson2")}
+
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title"><span class="section-tag">D</span> Speaking Practice – Humanitarian Assistance</h2>
+            </div>
+            <ol style="margin-left:1.35rem; display:flex; flex-direction:column; gap:0.55rem;">
+              <li>What do disaster victims need most during the first few days after an earthquake?</li>
+              <li>How can young people and university students help people affected by natural disasters?</li>
+              <li>Why do some people become refugees, and what challenges do they face?</li>
+              <li>In your own words, what is the difference between a refugee and a migrant?</li>
+            </ol>
+          </div>
+
+          ${renderNotesAndBottomNav("lesson2")}
+        `;
+      }
+
+      function renderLesson3Page() {
+        const vocab = getVocabByLesson(3);
+        return `
+          ${renderLessonHeader(
+            "lesson3",
+            `<span class="badge badge-blue">Session 3</span><span class="badge badge-teal">Global Crises &amp; Diseases</span>`,
+            "Lesson 3 – Global Problems and Solutions",
+            "Analyse major global challenges—including conflict, industrial accidents, and infectious diseases—and propose practical solutions."
+          )}
+
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title"><span class="section-tag">A</span> Global Crises &amp; Infectious Diseases</h2>
+            </div>
+            ${renderVocabCardsGrid(vocab)}
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title"><span class="section-tag">B</span> Structuring Causes, Consequences &amp; Solutions</h2>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Communication Function</th>
+                    <th>Useful Speaking Frame</th>
+                    <th>Complete B1–B2 Example</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Giving opinions</strong></td>
+                    <td>I think that... / I strongly believe that...</td>
+                    <td><em>I strongly believe that</em> clean water access is a basic human right.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Explaining reasons</strong></td>
+                    <td>This is mainly because...</td>
+                    <td><em>This is mainly because</em> contaminated water spreads cholera and typhoid.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Describing consequences</strong></td>
+                    <td>As a result,...</td>
+                    <td><em>As a result,</em> entire communities can suffer from preventable epidemics.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Suggesting government action</strong></td>
+                    <td>Governments should...</td>
+                    <td><em>Governments should</em> invest more in public hospitals and vaccination drives.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Giving preventive advice</strong></td>
+                    <td>People should avoid...</td>
+                    <td><em>People should avoid</em> drinking untreated water after heavy flooding.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Calling for collective action</strong></td>
+                    <td>We need to take action to...</td>
+                    <td><em>We need to take action to</em> protect local ecosystems and reduce pollution.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          ${renderDialogueModule("lesson3")}
+
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title"><span class="section-tag">D</span> Discussion Questions – Global Solutions</h2>
+            </div>
+            <ol style="margin-left:1.35rem; display:flex; flex-direction:column; gap:0.55rem;">
+              <li>What do you consider to be the biggest global problems today?</li>
+              <li>How can communities and health authorities prevent the spread of infectious diseases like malaria, rabies, and cholera?</li>
+              <li>Should governments spend more money on preventive healthcare or emergency disaster relief?</li>
+              <li>How can individuals protect the environment in their daily lives?</li>
+              <li>Do you think young people can genuinely help solve global problems? How?</li>
+            </ol>
+          </div>
+
+          ${renderNotesAndBottomNav("lesson3")}
+        `;
+      }
+
+      function renderLesson4Page() {
+        return `
+          ${renderLessonHeader(
+            "lesson4",
+            `<span class="badge badge-blue">Communication Toolkit</span><span class="badge badge-teal">5 Core Functions</span>`,
+            "Lesson 4 – Functional Language in Real Communication",
+            "Sound natural, empathetic, and persuasive when discussing serious topics in English."
+          )}
+
+          ${FUNCTIONAL_GROUPS.map(grp => `
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title">${grp.category}</h2>
+                <span style="font-size:0.84rem; color:var(--text-muted);">${grp.vi}</span>
+              </div>
+              <div class="grid-2">
+                <div>
+                  <div style="font-size:0.8rem; font-weight:700; text-transform:uppercase; color:var(--primary); margin-bottom:0.45rem;">Key Expressions</div>
+                  <ul style="margin-left:1.25rem; display:flex; flex-direction:column; gap:0.35rem; font-weight:600;">
+                    ${grp.phrases.map(p => `<li>“${p}”</li>`).join("")}
+                  </ul>
+                </div>
+                <div style="background:var(--bg-pastel); padding:0.95rem; border-radius:10px; border:1px solid var(--primary-light);">
+                  <div style="font-size:0.78rem; font-weight:700; text-transform:uppercase; color:var(--primary-dark); margin-bottom:0.4rem;">In-Context Mini Dialogue</div>
+                  ${grp.miniDialogue.map(line => `
+                    <p style="font-size:0.9rem; margin-bottom:0.35rem;">
+                      <strong>Speaker ${line.who}:</strong> ${line.text}
+                    </p>
+                  `).join("")}
+                </div>
+              </div>
+            </div>
+          `).join("")}
+
+          ${renderNotesAndBottomNav("lesson4")}
+        `;
+      }
+
+      function renderSpeakingPage() {
+        const activeLvl = appState.speakingLevel || "level1";
+        const levelData = SPEAKING_LEVELS[activeLvl];
+
+        const checklistItems = [
+          "Did I answer the question directly?",
+          "Did I use new Unit 13 vocabulary accurately?",
+          "Did I speak in complete, connected sentences?",
+          "Did I explain my reasons and give examples?",
+          "Did I use natural linking expressions (e.g., As a result, From my perspective)?"
+        ];
+
+        return `
+          ${renderLessonHeader(
+            "speaking",
+            `<span class="badge badge-blue">Interactive Speaking Studio</span><span class="badge badge-amber">3 Difficulty Tiers</span>`,
+            "Speaking Practice – Guided to B2 Discussion",
+            "Practise speaking aloud without reading scripts. Use the timer to pace your answers and review model responses after speaking."
+          )}
+
+          <!-- Speaking Timer -->
+          <div class="timer-bar">
+            <div>
+              <div style="font-size:0.78rem; text-transform:uppercase; letter-spacing:0.06em; color:#cbd5e1; font-weight:700;">Speaking Practice Timer</div>
+              <div class="timer-display" id="speakingTimerDisplay">${formatTime(timerSeconds)}</div>
+              <div style="font-size:0.8rem; color:#94a3b8;">Target: 30–45s (Level 1–2) • 1–2 mins (Level 3 &amp; Project)</div>
+            </div>
+            <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+              <button class="btn btn-success" id="timerStartBtn">▶ Start</button>
+              <button class="btn btn-secondary" id="timerPauseBtn">❚❚ Pause</button>
+              <button class="btn btn-outline" id="timerResetBtn" style="background:#ffffff;">↻ Reset</button>
+            </div>
+          </div>
+
+          <!-- Level Selector Tabs -->
+          <div class="level-tabs">
+            <button class="level-tab-btn ${activeLvl === "level1" ? "active" : ""}" data-speaking-level="level1">
+              Level 1: Guided Speaking
+            </button>
+            <button class="level-tab-btn ${activeLvl === "level2" ? "active" : ""}" data-speaking-level="level2">
+              Level 2: Independent Speaking
+            </button>
+            <button class="level-tab-btn ${activeLvl === "level3" ? "active" : ""}" data-speaking-level="level3">
+              Level 3: B2 Discussion
+            </button>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">${levelData.title}</h2>
+            </div>
+            <p style="color:var(--text-muted); margin-bottom:1.1rem; font-size:0.93rem;">${levelData.desc}</p>
+
+            ${levelData.prompts.map((p, idx) => `
+              <div class="speaking-prompt-card">
+                <div class="sp-question">${p.q}</div>
+                <div class="sp-hints">
+                  <span style="font-size:0.78rem; font-weight:700; color:var(--text-light); align-self:center;">Vocabulary hints:</span>
+                  ${p.hints.map(h => `<span class="hint-pill">${h}</span>`).join("")}
+                </div>
+                <div class="sp-starter">
+                  <strong>${activeLvl === "level1" ? "Sentence starter:" : "Speaking guidance:"}</strong> ${p.starter}
+                </div>
+                <button class="btn btn-sm btn-secondary" data-toggle-model="model-${activeLvl}-${idx}">
+                  Reveal / Hide Sample B1–B2 Answer
+                </button>
+                <div class="model-answer-box" id="model-${activeLvl}-${idx}">
+                  <strong>Sample Response:</strong> “${p.model}”
+                </div>
+              </div>
+            `).join("")}
+          </div>
+
+          <!-- Self-Assessment Checklist -->
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">Speaking Self-Assessment Checklist</h2>
+              <span class="badge badge-teal">Reflect After Speaking</span>
+            </div>
+            <div class="checklist-grid">
+              ${checklistItems.map((item, idx) => `
+                <label class="checklist-item">
+                  <input type="checkbox" data-checklist-idx="${idx}" ${appState.checklist[idx] ? "checked" : ""} />
+                  <span>${item}</span>
+                </label>
+              `).join("")}
+            </div>
+          </div>
+
+          ${renderNotesAndBottomNav("speaking")}
+        `;
+      }
+
+      function renderProjectPage() {
+        return `
+          ${renderLessonHeader(
+            "project",
+            `<span class="badge badge-blue">Capstone Task</span><span class="badge badge-teal">2–3 Minute Pair Role-Play</span>`,
+            "Final Speaking Project – Discussing a Global Problem",
+            "Synthesise everything from Unit 13 in an extended, natural conversation between two friends."
+          )}
+
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">Task Brief &amp; Assessment Criteria</h2>
+              <span class="badge badge-amber">CEFR B1–B2 Target</span>
+            </div>
+            <p style="margin-bottom:0.85rem;">
+              <strong>Scenario:</strong> Role-play two friends having a meaningful discussion about a major global problem (such as severe flooding in Southeast Asia, a global infectious epidemic, or a humanitarian refugee crisis) and proposing practical solutions.
+            </p>
+            <div class="grid-2">
+              <div style="background:var(--bg-pastel); padding:1rem; border-radius:10px;">
+                <div style="font-weight:700; color:var(--primary-dark); margin-bottom:0.45rem;">5 Required Conversation Stages</div>
+                <ol style="margin-left:1.25rem; font-size:0.9rem; display:flex; flex-direction:column; gap:0.3rem;">
+                  <li><strong>Introduce</strong> a global problem clearly.</li>
+                  <li><strong>Explain its causes</strong> using linking phrases.</li>
+                  <li><strong>Describe its consequences</strong> on infrastructure and daily life.</li>
+                  <li><strong>Discuss how people are affected</strong> (victims, survivors, refugees, casualties).</li>
+                  <li><strong>Suggest realistic solutions</strong> for governments and individuals.</li>
+                </ol>
+              </div>
+              <div style="background:var(--bg-subtle); padding:1rem; border-radius:10px; border:1px solid var(--border-soft);">
+                <div style="font-weight:700; color:var(--text-main); margin-bottom:0.45rem;">Success Checklist</div>
+                <ul style="margin-left:1.25rem; font-size:0.9rem; display:flex; flex-direction:column; gap:0.35rem;">
+                  <li><strong>Duration:</strong> 2–3 minutes of continuous interaction.</li>
+                  <li><strong>Vocabulary:</strong> Use at least <strong>10 Unit 13 vocabulary items</strong> naturally.</li>
+                  <li><strong>Functional Language:</strong> Include at least <strong>5 functional expressions</strong> (sympathy, opinion, agreement/disagreement).</li>
+                  <li><strong>Interaction:</strong> Ask and answer spontaneous follow-up questions.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">Conversation Planner &amp; Role-Play Outline</h2>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Stage</th>
+                    <th>Speaker A Prompts</th>
+                    <th>Speaker B Prompts</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>1. Opening &amp; Topic</strong></td>
+                    <td>Mention recent news about a global problem (e.g., severe floods or cholera outbreaks).</td>
+                    <td>Express concern (<em>“That's terrible!”</em>) and ask for details (<em>“What exactly happened?”</em>).</td>
+                  </tr>
+                  <tr>
+                    <td><strong>2. Causes &amp; Impact</strong></td>
+                    <td>Explain triggers (<em>“This was caused by...”</em>) and resulting damage.</td>
+                    <td>Ask about human impact (<em>“How badly was the area affected? Were there many casualties?”</em>).</td>
+                  </tr>
+                  <tr>
+                    <td><strong>3. Affected People</strong></td>
+                    <td>Describe victims, survivors, or refugees needing temporary shelter and emergency aid.</td>
+                    <td>Show sympathy (<em>“I'm sorry to hear that.”</em>) and ask what support is available.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>4. Solutions &amp; Debate</strong></td>
+                    <td>Propose government action (<em>“From my perspective, governments should...”</em>).</td>
+                    <td>Politely add another angle (<em>“I see your point, but individuals also need to take action...”</em>).</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          ${renderNotesAndBottomNav("project")}
+        `;
+      }
+
+      function renderVocabReviewPage() {
+        // Filter vocabulary list for flashcards
+        const orderedVocab = appState.vocabOrder
+          .map(id => VOCABULARY_DB.find(v => v.id === id))
+          .filter(Boolean);
+
+        const filteredVocab = orderedVocab.filter(v => {
+          const st = appState.vocabStatus[v.id] || "unmarked";
+          if (appState.flashcardFilter === "known") return st === "known";
+          if (appState.flashcardFilter === "practice") return st === "practice";
+          return true;
+        });
+
+        const safeIdx = filteredVocab.length > 0
+          ? Math.min(appState.flashcardIndex, filteredVocab.length - 1)
+          : 0;
+        const currentCard = filteredVocab[safeIdx] || null;
+        const currentStatus = currentCard ? (appState.vocabStatus[currentCard.id] || "unmarked") : "unmarked";
+
+        return `
+          ${renderLessonHeader(
+            "vocab",
+            `<span class="badge badge-blue">Interactive Review</span><span class="badge badge-teal">${VOCABULARY_DB.length} Core Words</span>`,
+            "Vocabulary Review & Contextual Practice",
+            "Master all Unit 13 vocabulary with interactive flashcards, status filters, and five types of contextual exercises."
+          )}
+
+          <!-- Interactive Flashcard Deck -->
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">Interactive Vocabulary Flashcards</h2>
+              <div style="display:flex; flex-wrap:wrap; gap:0.4rem;">
+                <button class="btn btn-sm ${appState.flashcardFilter === "all" ? "btn-primary" : "btn-outline"}" data-fc-filter="all">
+                  All (${orderedVocab.length})
+                </button>
+                <button class="btn btn-sm ${appState.flashcardFilter === "practice" ? "btn-primary" : "btn-outline"}" data-fc-filter="practice">
+                  Need Practice (${Object.values(appState.vocabStatus).filter(s => s === "practice").length})
+                </button>
+                <button class="btn btn-sm ${appState.flashcardFilter === "known" ? "btn-primary" : "btn-outline"}" data-fc-filter="known">
+                  Known (${Object.values(appState.vocabStatus).filter(s => s === "known").length})
+                </button>
+                <button class="btn btn-sm btn-secondary" id="fcShuffleBtn">⇄ Shuffle</button>
+              </div>
+            </div>
+
+            ${currentCard ? `
+              <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.85rem; color:var(--text-muted);">
+                <span>Card <strong>${safeIdx + 1}</strong> of <strong>${filteredVocab.length}</strong> (Lesson ${currentCard.lesson})</span>
+                <span>Current status: <strong>${currentStatus === "known" ? "✓ Known" : currentStatus === "practice" ? "↻ Need Practice" : "Unmarked"}</strong></span>
+              </div>
+
+              <div class="flashcard-stage" id="flashcardStage" title="Click card to flip meaning and example">
+                <div style="font-size:0.78rem; text-transform:uppercase; letter-spacing:0.06em; color:var(--text-light); margin-bottom:0.35rem;">
+                  ${appState.flashcardFlipped ? "Meaning & Context (Click to hide)" : "Click Card to Reveal Meaning & Example"}
+                </div>
+                <div class="fc-word">${currentCard.word} <span style="font-size:0.95rem; font-weight:500; color:var(--text-light);">(${currentCard.pos})</span></div>
+                <div class="fc-ipa">${currentCard.ipa}</div>
+
+                ${appState.flashcardFlipped ? `
+                  <div class="fc-back-content">
+                    <div class="fc-meaning">${currentCard.vi}</div>
+                    <p style="font-size:0.94rem; color:var(--text-muted); margin-bottom:0.5rem;">${currentCard.def}</p>
+                    <div style="background:#ffffff; padding:0.6rem 0.85rem; border-radius:8px; border:1px solid var(--border-soft); font-size:0.9rem;">
+                      “${currentCard.example}”
+                    </div>
+                    <div style="font-size:0.82rem; color:var(--primary-dark); margin-top:0.45rem;">
+                      <strong>Collocations:</strong> ${currentCard.collocations}
+                    </div>
+                  </div>
+                ` : ""}
+              </div>
+
+              <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.75rem;">
+                <div style="display:flex; gap:0.5rem;">
+                  <button class="btn btn-outline" id="fcPrevBtn">← Previous</button>
+                  <button class="btn btn-outline" id="fcNextBtn">Next →</button>
+                </div>
+                <div style="display:flex; gap:0.5rem;">
+                  <button class="btn btn-sm" style="background:var(--accent-amber-bg); color:#b45309; font-weight:700;" data-fc-mark="practice" data-word-id="${currentCard.id}">
+                    ↻ Need Practice
+                  </button>
+                  <button class="btn btn-sm btn-success" data-fc-mark="known" data-word-id="${currentCard.id}">
+                    ✓ Mark as Known
+                  </button>
+                </div>
+              </div>
+            ` : `
+              <div style="text-align:center; padding:2rem; color:var(--text-muted);">
+                No vocabulary words in this filter category yet. Switch to <strong>All</strong> to review the full list.
+              </div>
+            `}
+          </div>
+
+          <!-- Contextual Exercise 1: Multiple Choice -->
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">Exercise 1 – Multiple Choice in Context</h2>
+            </div>
+            ${QUIZZES.mcq.map((item, idx) => `
+              <div class="quiz-block">
+                <div style="font-weight:700; margin-bottom:0.4rem;">${item.q}</div>
+                <div class="quiz-options">
+                  ${item.options.map(opt => `
+                    <button class="quiz-opt-btn" data-mcq-idx="${idx}" data-choice="${opt}" data-correct="${item.answer}">
+                      ${opt}
+                    </button>
+                  `).join("")}
+                </div>
+                <div class="quiz-feedback" id="mcq-fb-${idx}">${item.explain}</div>
+              </div>
+            `).join("")}
+          </div>
+
+          <!-- Contextual Exercise 2: Match Words with Definitions -->
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">Exercise 2 – Match Words with Definitions</h2>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:0.65rem;">
+              ${QUIZZES.matching.map((m, idx) => `
+                <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.75rem; background:var(--bg-subtle); padding:0.75rem 0.95rem; border-radius:8px; border:1px solid var(--border-soft);">
+                  <span><strong>${idx + 1}.</strong> ${m.definition}</span>
+                  <select class="cloze-select" data-match-select="${m.id}" data-answer="${m.answer}">
+                    <option value="">-- select word --</option>
+                    <option value="cholera">cholera</option>
+                    <option value="landslide">landslide</option>
+                    <option value="refugee">refugee</option>
+                    <option value="survivor">survivor</option>
+                  </select>
+                </div>
+              `).join("")}
+            </div>
+            <div style="margin-top:0.85rem; display:flex; align-items:center; gap:0.75rem;">
+              <button class="btn btn-sm btn-primary" id="checkMatchingBtn">Check Matching</button>
+              <span id="matchingResultMsg" style="font-size:0.86rem; font-weight:700;"></span>
+            </div>
+          </div>
+
+          <!-- Contextual Exercise 3: Complete the Sentences -->
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">Exercise 3 – Complete the Sentences</h2>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:0.65rem;">
+              ${QUIZZES.gapFill.map((g, idx) => `
+                <div style="background:var(--bg-subtle); padding:0.75rem 0.95rem; border-radius:8px; border:1px solid var(--border-soft);">
+                  <strong>${idx + 1}.</strong> ${g.before}
+                  <select class="cloze-select" data-gap-select="${g.id}" data-answer="${g.answer}">
+                    <option value="">-- word --</option>
+                    ${g.options.map(o => `<option value="${o}">${o}</option>`).join("")}
+                  </select>
+                  ${g.after}
+                </div>
+              `).join("")}
+            </div>
+            <div style="margin-top:0.85rem; display:flex; align-items:center; gap:0.75rem;">
+              <button class="btn btn-sm btn-primary" id="checkGapFillBtn">Check Sentences</button>
+              <span id="gapFillResultMsg" style="font-size:0.86rem; font-weight:700;"></span>
+            </div>
+          </div>
+
+          <!-- Contextual Exercise 4: Choose the Correct Collocation -->
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">Exercise 4 – Natural Collocations</h2>
+            </div>
+            ${QUIZZES.collocations.map((item, idx) => `
+              <div class="quiz-block">
+                <div style="font-weight:700; margin-bottom:0.4rem;">${item.q}</div>
+                <div class="quiz-options">
+                  ${item.options.map(opt => `
+                    <button class="quiz-opt-btn" data-colloc-idx="${idx}" data-choice="${opt}" data-correct="${item.answer}">
+                      ${opt}
+                    </button>
+                  `).join("")}
+                </div>
+                <div class="quiz-feedback" id="colloc-fb-${idx}">${item.explain}</div>
+              </div>
+            `).join("")}
+          </div>
+
+          ${renderNotesAndBottomNav("vocab")}
+        `;
+      }
+
+      /* ----------------------------------------------------------------------
+         11. MAIN VIEW DISPATCHER
+         ---------------------------------------------------------------------- */
+      function renderCurrentLesson() {
+        const container = document.getElementById("lessonContainer");
+        const titleBar = document.getElementById("toolbarCurrentTitle");
+        if (!container) return;
+
+        const meta = LESSONS_META.find(l => l.id === appState.currentLesson) || LESSONS_META[0];
+        if (titleBar) titleBar.textContent = meta.fullTitle;
+
+        let html = "";
+        switch (appState.currentLesson) {
+          case "overview": html = renderOverviewPage(); break;
+          case "lesson1": html = renderLesson1Page(); break;
+          case "lesson2": html = renderLesson2Page(); break;
+          case "lesson3": html = renderLesson3Page(); break;
+          case "lesson4": html = renderLesson4Page(); break;
+          case "speaking": html = renderSpeakingPage(); break;
+          case "project": html = renderProjectPage(); break;
+          case "vocab": html = renderVocabReviewPage(); break;
+          default: html = renderOverviewPage();
+        }
+
+        container.innerHTML = html;
+        updateProgressIndicators();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      /* ----------------------------------------------------------------------
+         12. A4 PRINTING & PDF EXPORT SYSTEM (3 MODES)
+         ---------------------------------------------------------------------- */
+      function buildPrintVocabTable(vocabList) {
+        return `
+          <table class="print-table">
+            <thead>
+              <tr>
+                <th style="width:18%;">Word &amp; POS</th>
+                <th style="width:15%;">British IPA</th>
+                <th style="width:20%;">Vietnamese</th>
+                <th style="width:47%;">Definition &amp; Example Sentence</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${vocabList.map(v => `
+                <tr>
+                  <td><strong>${v.word}</strong><br><span style="font-size:8.5pt; font-style:italic;">${v.pos}</span></td>
+                  <td style="font-family:monospace; font-size:9pt;">${v.ipa}</td>
+                  <td><strong>${v.vi}</strong></td>
+                  <td>${v.def}<br><em>Ex: “${v.example}”</em></td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        `;
+      }
+
+      function buildPrintDialogue(d) {
+        return `
+          <div class="print-dialogue-block">
+            <div style="font-weight:bold; margin-bottom:4pt;">${d.title}</div>
+            <div style="font-size:9pt; font-style:italic; margin-bottom:6pt;">${d.context}</div>
+            ${d.lines.map(l => `
+              <div class="print-dialogue-line">
+                <strong>${l.name} (${l.speaker}):</strong> ${l.en.replace(/<\/?mark>/g, "")}
+              </div>
+            `).join("")}
+          </div>
+        `;
+      }
+
+      function generatePrintableLessonHTML(lessonId) {
+        switch (lessonId) {
+          case "overview":
+            return `
+              <div class="print-header-banner">
+                <h1>Unit 13 – Global Problems: Course Overview</h1>
+                <span class="print-header-meta">CEFR B1–B2 • British English</span>
+              </div>
+              <div class="print-h2">1. Course Learning Objectives</div>
+              <ul class="print-list">
+                <li>Name and describe natural disasters, humanitarian crises, and infectious epidemics.</li>
+                <li>Explain causes and consequences using natural speaking structures.</li>
+                <li>Describe affected groups accurately (casualty, victim, survivor, refugee, migrant, injured, wounded).</li>
+                <li>Offer practical advice and propose solutions for governments and individuals.</li>
+                <li>Participate confidently in B1–B2 discussions using functional language.</li>
+              </ul>
+              <div class="print-h2">2. Three-Session Study Plan (45–60 mins per session)</div>
+              <table class="print-table">
+                <thead>
+                  <tr><th>Session</th><th>Curriculum Focus</th><th>Communicative Goal</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Session 1</td><td>Lesson 1 – Talking about Disasters</td><td>Describe disasters, causes, and impacts.</td></tr>
+                  <tr><td>Session 2</td><td>Lesson 2 – People &amp; Consequences + Functional Language</td><td>Discuss humanitarian relief and express empathy.</td></tr>
+                  <tr><td>Session 3</td><td>Lesson 3 – Global Problems + Final Speaking Project</td><td>Debate global crises and propose B2 solutions.</td></tr>
+                </tbody>
+              </table>
+            `;
+
+          case "lesson1":
+            return `
+              <div class="print-header-banner">
+                <h1>Lesson 1 – Talking about Disasters</h1>
+                <span class="print-header-meta">Unit 13 • B1–B2 British English</span>
+              </div>
+              <div class="print-h2">A. Essential Disaster Vocabulary</div>
+              ${buildPrintVocabTable(getVocabByLesson(1))}
+              <div class="print-h2">B. Useful Speaking Patterns</div>
+              <table class="print-table">
+                <thead><tr><th>Pattern</th><th>Example Sentence</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>There was a/an...</strong></td><td>There was a serious flood in central Vietnam last October.</td></tr>
+                  <tr><td><strong>... happened in...</strong></td><td>A powerful earthquake happened in Indonesia early this morning.</td></tr>
+                  <tr><td><strong>... was caused by...</strong></td><td>The landslide was caused by three days of continuous heavy rain.</td></tr>
+                  <tr><td><strong>... swept through...</strong></td><td>A destructive tornado swept through the coastal town in minutes.</td></tr>
+                  <tr><td><strong>... resulted in...</strong></td><td>The prolonged drought resulted in severe water shortages.</td></tr>
+                  <tr><td><strong>... suffered from...</strong></td><td>Thousands of residents suffered from power cuts and food shortages.</td></tr>
+                </tbody>
+              </table>
+              <div class="print-h2">C. Everyday Conversation</div>
+              ${buildPrintDialogue(DIALOGUES.lesson1)}
+              <div class="print-h2">D. Speaking Practice Questions (Use at least 5 new words)</div>
+              <ol class="print-list">
+                <li>Have you ever experienced a natural disaster? What happened?</li>
+                <li>What natural disasters are common in Vietnam?</li>
+                <li>What causes floods and landslides in your area?</li>
+                <li>How can people prepare before a typhoon arrives?</li>
+                <li>Which natural disaster do you think is the most dangerous?</li>
+              </ol>
+            `;
+
+          case "lesson2":
+            return `
+              <div class="print-header-banner">
+                <h1>Lesson 2 – People and Consequences</h1>
+                <span class="print-header-meta">Unit 13 • B1–B2 British English</span>
+              </div>
+              <div class="print-h2">A. Vocabulary – People &amp; Consequences</div>
+              ${buildPrintVocabTable(getVocabByLesson(2))}
+              <div class="print-box">
+                <strong>Key Word Distinctions:</strong><br>
+                • <strong>Injured vs. Wounded:</strong> <em>Injured</em> = hurt in accidents or disasters. <em>Wounded</em> = hurt by weapons in war or combat.<br>
+                • <strong>Refugee vs. Migrant:</strong> A <em>refugee</em> flees war or persecution. A <em>migrant</em> moves for work or better living conditions.
+              </div>
+              <div class="print-h2">B. Useful Humanitarian Expressions</div>
+              <ul class="print-list">
+                <li>Many people lost their homes. / Hundreds of people were injured.</li>
+                <li>Rescue workers helped the survivors. / The victims urgently need food and clean water.</li>
+                <li>Refugees are looking for safety and shelter. / The government provided emergency aid.</li>
+              </ul>
+              <div class="print-h2">C. Conversation – Helping Disaster Victims</div>
+              ${buildPrintDialogue(DIALOGUES.lesson2)}
+              <div class="print-h2">D. Speaking Practice</div>
+              <ol class="print-list">
+                <li>What do disaster victims need most?</li>
+                <li>How can young people help people affected by natural disasters?</li>
+                <li>Why do some people become refugees?</li>
+                <li>What is the difference between a refugee and a migrant?</li>
+              </ol>
+            `;
+
+          case "lesson3":
+            return `
+              <div class="print-header-banner">
+                <h1>Lesson 3 – Global Problems and Solutions</h1>
+                <span class="print-header-meta">Unit 13 • B1–B2 British English</span>
+              </div>
+              <div class="print-h2">A. Global Crises &amp; Infectious Diseases Vocabulary</div>
+              ${buildPrintVocabTable(getVocabByLesson(3))}
+              <div class="print-h2">B. Talking about Causes, Consequences &amp; Solutions</div>
+              <table class="print-table">
+                <thead><tr><th>Function</th><th>Expression</th><th>Example</th></tr></thead>
+                <tbody>
+                  <tr><td>Giving opinions</td><td>I think that... / I strongly believe that...</td><td>I strongly believe that clean water access is essential.</td></tr>
+                  <tr><td>Explaining reasons</td><td>This is mainly because...</td><td>This is mainly because dirty water spreads cholera and typhoid.</td></tr>
+                  <tr><td>Describing consequences</td><td>As a result,...</td><td>As a result, communities suffer from preventable epidemics.</td></tr>
+                  <tr><td>Suggesting solutions</td><td>Governments should...</td><td>Governments should invest in hospitals and vaccination drives.</td></tr>
+                  <tr><td>Giving advice</td><td>People should avoid...</td><td>People should avoid drinking untreated water after floods.</td></tr>
+                  <tr><td>Making suggestions</td><td>We need to take action to...</td><td>We need to take action to protect the local environment.</td></tr>
+                </tbody>
+              </table>
+              <div class="print-h2">C. Conversation – Solving Global Problems</div>
+              ${buildPrintDialogue(DIALOGUES.lesson3)}
+              <div class="print-h2">D. Discussion Questions</div>
+              <ol class="print-list">
+                <li>What are the biggest global problems today?</li>
+                <li>How can we prevent the spread of infectious diseases?</li>
+                <li>Should governments spend more money on healthcare?</li>
+                <li>How can individuals protect the environment?</li>
+                <li>Do you think young people can help solve global problems?</li>
+              </ol>
+            `;
+
+          case "lesson4":
+            return `
+              <div class="print-header-banner">
+                <h1>Lesson 4 – Functional Language in Real Communication</h1>
+                <span class="print-header-meta">Unit 13 • B1–B2 British English</span>
+              </div>
+              ${FUNCTIONAL_GROUPS.map(g => `
+                <div class="print-box">
+                  <strong>${g.category}</strong> (${g.vi})<br>
+                  <em>Expressions:</em> ${g.phrases.join(" • ")}<br>
+                  <em>Example:</em> A: ${g.miniDialogue[0].text} — B: ${g.miniDialogue[1].text}
+                </div>
+              `).join("")}
+            `;
+
+          case "speaking":
+            return `
+              <div class="print-header-banner">
+                <h1>Interactive Speaking Practice (Levels 1–3)</h1>
+                <span class="print-header-meta">Unit 13 • B1–B2 British English</span>
+              </div>
+              ${Object.values(SPEAKING_LEVELS).map(lvl => `
+                <div class="print-h2">${lvl.title}</div>
+                <ol class="print-list">
+                  ${lvl.prompts.map(p => `
+                    <li>
+                      <strong>${p.q.replace(/^\d+\.\s*/, "")}</strong><br>
+                      <span style="font-size:9pt;"><em>Vocabulary hints:</em> ${p.hints.join(", ")}</span>
+                    </li>
+                  `).join("")}
+                </ol>
+              `).join("")}
+            `;
+
+          case "project":
+            return `
+              <div class="print-header-banner">
+                <h1>Final Speaking Project – Discussing a Global Problem</h1>
+                <span class="print-header-meta">Unit 13 • B1–B2 Capstone Role-Play</span>
+              </div>
+              <div class="print-box">
+                <strong>Task:</strong> Role-play two friends discussing a global problem and suggesting solutions (2–3 minutes).<br>
+                <strong>Requirements:</strong> Include at least 10 Unit 13 vocabulary items, 5 functional expressions, and follow-up questions.
+              </div>
+              <div class="print-h2">Required Conversation Structure</div>
+              <ol class="print-list">
+                <li>Introduce a global problem clearly.</li>
+                <li>Explain its main causes.</li>
+                <li>Describe its consequences on infrastructure and society.</li>
+                <li>Discuss how people are affected (victims, survivors, refugees, casualties).</li>
+                <li>Suggest practical solutions for governments and individuals.</li>
+              </ol>
+            `;
+
+          case "vocab":
+            return `
+              <div class="print-header-banner">
+                <h1>Unit 13 – Complete Vocabulary Reference List</h1>
+                <span class="print-header-meta">33 Core Terms • British IPA &amp; Meanings</span>
+              </div>
+              ${buildPrintVocabTable(VOCABULARY_DB)}
+            `;
+
+          default:
+            return "";
+        }
+      }
+
+      function triggerPrintMode(mode) {
+        const printRoot = document.getElementById("print-document-root");
+        if (!printRoot) return;
+
+        // Close dropdown if open
+        const dd = document.getElementById("printDropdown");
+        if (dd) dd.classList.remove("open");
+
+        if (mode === "lesson") {
+          printRoot.innerHTML = `
+            ${generatePrintableLessonHTML(appState.currentLesson)}
+            <div class="print-footer-note">
+              Unit 13 – Global Problems (B1–B2 British English Communication Course) • Printed Lesson Handout
+            </div>
+          `;
+        } else if (mode === "vocab") {
+          printRoot.innerHTML = `
+            <div class="print-header-banner">
+              <h1>Unit 13 – Global Problems: Complete Vocabulary Reference</h1>
+              <span class="print-header-meta">CEFR B1–B2 • British English</span>
+            </div>
+            <table class="print-table">
+              <thead>
+                <tr>
+                  <th style="width:17%;">Word</th>
+                  <th style="width:14%;">IPA</th>
+                  <th style="width:10%;">POS</th>
+                  <th style="width:19%;">Vietnamese</th>
+                  <th style="width:40%;">Example Sentence</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${VOCABULARY_DB.map(v => `
+                  <tr>
+                    <td><strong>${v.word}</strong></td>
+                    <td style="font-family:monospace; font-size:9pt;">${v.ipa}</td>
+                    <td style="font-size:8.5pt; font-style:italic;">${v.pos}</td>
+                    <td>${v.vi}</td>
+                    <td><em>“${v.example}”</em></td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+            <div class="print-footer-note">
+              Unit 13 – Global Problems • Compact A4 Vocabulary Reference Sheet
+            </div>
+          `;
+        } else if (mode === "course") {
+          const allLessonIds = ["overview", "lesson1", "lesson2", "lesson3", "lesson4", "speaking", "project"];
+          printRoot.innerHTML = `
+            <!-- COVER PAGE -->
+            <div class="print-cover-page">
+              <div>
+                <div class="print-cover-tag">English Communication Course • CEFR B1–B2</div>
+                <div class="print-cover-title">UNIT 13:<br>GLOBAL PROBLEMS</div>
+                <div class="print-cover-sub">Communicative Speaking &amp; Vocabulary Student Textbook (British English)</div>
+              </div>
+
+              <div class="print-toc-box">
+                <h3>Table of Contents</h3>
+                <ul class="print-toc-list">
+                  <li><span>0. Course Overview &amp; Three-Session Study Plan</span><span>Section 0</span></li>
+                  <li><span>1. Lesson 1 – Talking about Disasters</span><span>Section 1</span></li>
+                  <li><span>2. Lesson 2 – People and Consequences</span><span>Section 2</span></li>
+                  <li><span>3. Lesson 3 – Global Problems and Solutions</span><span>Section 3</span></li>
+                  <li><span>4. Lesson 4 – Functional Language in Real Communication</span><span>Section 4</span></li>
+                  <li><span>5. Interactive Speaking Prompts (Levels 1–3)</span><span>Section 5</span></li>
+                  <li><span>6. Final Speaking Project (B1–B2 Role-Play)</span><span>Section 6</span></li>
+                </ul>
+              </div>
+
+              <div style="font-family:Arial, sans-serif; font-size:9.5pt; color:#333;">
+                Designed for Classroom &amp; Self-Study • 3 Sessions (45–60 minutes per session)<br>
+                British English Phonetics (IPA) &amp; Vietnamese Bilingual Support
+              </div>
+            </div>
+
+            <!-- ALL LESSONS IN ORDER -->
+            ${allLessonIds.map((id, idx) => `
+              <div class="${idx > 0 ? "print-section-break" : ""}">
+                ${generatePrintableLessonHTML(id)}
+              </div>
+            `).join("")}
+
+            <div class="print-footer-note">
+              End of Unit 13 – Global Problems Student Textbook • British English Communication Course
+            </div>
+          `;
+        }
+
+        // Open native browser print dialog (supports Save as PDF & physical printing)
+        setTimeout(() => {
+          window.print();
+        }, 80);
+      }
+
+      /* ----------------------------------------------------------------------
+         13. CUSTOM CONFIRMATION MODAL LOGIC
+         ---------------------------------------------------------------------- */
+      let pendingModalCallback = null;
+
+      function openConfirmModal(title, message, onConfirm) {
+        const overlay = document.getElementById("confirmModal");
+        document.getElementById("modalTitle").textContent = title;
+        document.getElementById("modalBody").textContent = message;
+        pendingModalCallback = onConfirm;
+        overlay.classList.add("open");
+      }
+
+      function closeConfirmModal() {
+        const overlay = document.getElementById("confirmModal");
+        overlay.classList.remove("open");
+        pendingModalCallback = null;
+      }
+
+      /* ----------------------------------------------------------------------
+         14. GLOBAL EVENT DELEGATION & INITIALISATION
+         ---------------------------------------------------------------------- */
+      function initEventListeners() {
+        // Sidebar Toggle (Desktop collapse + Mobile drawer)
+        const sidebarToggleBtn = document.getElementById("sidebarToggleBtn");
+        const sidebarBackdrop = document.getElementById("sidebarBackdrop");
+
+        sidebarToggleBtn.addEventListener("click", () => {
+          if (window.innerWidth <= 960) {
+            document.body.classList.toggle("sidebar-open-mobile");
+          } else {
+            document.body.classList.toggle("sidebar-collapsed");
+          }
+        });
+
+        sidebarBackdrop.addEventListener("click", () => {
+          document.body.classList.remove("sidebar-open-mobile");
+        });
+
+        // Print Dropdown & Quick Print
+        const printMenuToggleBtn = document.getElementById("printMenuToggleBtn");
+        const printDropdown = document.getElementById("printDropdown");
+        const quickPrintLessonBtn = document.getElementById("quickPrintLessonBtn");
+
+        quickPrintLessonBtn.addEventListener("click", () => triggerPrintMode("lesson"));
+
+        printMenuToggleBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const isOpen = printDropdown.classList.toggle("open");
+          printMenuToggleBtn.setAttribute("aria-expanded", String(isOpen));
+        });
+
+        document.addEventListener("click", (e) => {
+          if (!printDropdown.contains(e.target) && e.target !== printMenuToggleBtn) {
+            printDropdown.classList.remove("open");
+            printMenuToggleBtn.setAttribute("aria-expanded", "false");
+          }
+        });
+
+        printDropdown.addEventListener("click", (e) => {
+          const btn = e.target.closest("[data-print-mode]");
+          if (btn) {
+            triggerPrintMode(btn.getAttribute("data-print-mode"));
+          }
+        });
+
+        // Modal Controls
+        document.getElementById("modalCancelBtn").addEventListener("click", closeConfirmModal);
+        document.getElementById("modalConfirmBtn").addEventListener("click", () => {
+          if (typeof pendingModalCallback === "function") pendingModalCallback();
+          closeConfirmModal();
+        });
+
+        // Reset All Progress Button
+        document.getElementById("resetProgressBtn").addEventListener("click", () => {
+          openConfirmModal(
+            "Reset All Learning Progress?",
+            "This will clear your completed lessons, vocabulary statuses (Known / Need Practice), checklist ticks, and personal study notes.",
+            () => {
+              localStorage.removeItem(STORAGE_KEY);
+              appState = JSON.parse(JSON.stringify(defaultState));
+              resetSpeakingTimer();
+              renderCurrentLesson();
+            }
+          );
+        });
+
+        // Delegated Click Events across App
+        document.body.addEventListener("click", (e) => {
+          // 1. Lesson Navigation (Sidebar & Bottom Next/Prev buttons)
+          const navBtn = e.target.closest("[data-nav-id]");
+          if (navBtn) {
+            const targetId = navBtn.getAttribute("data-nav-id");
+            appState.currentLesson = targetId;
+            document.body.classList.remove("sidebar-open-mobile");
+            saveState();
+            renderCurrentLesson();
+            return;
+          }
+
+          // 2. Toggle Vocab Mastery Chip on Lesson Cards
+          const vocabChip = e.target.closest("[data-toggle-vocab]");
+          if (vocabChip) {
+            const id = vocabChip.getAttribute("data-toggle-vocab");
+            const cur = appState.vocabStatus[id] || "";
+            if (cur === "") appState.vocabStatus[id] = "known";
+            else if (cur === "known") appState.vocabStatus[id] = "practice";
+            else delete appState.vocabStatus[id];
+            saveState();
+            renderCurrentLesson();
+            return;
+          }
+
+          // 3. Dialogue Controls
+          const dAction = e.target.closest("[data-dialogue-action]");
+          if (dAction) {
+            const act = dAction.getAttribute("data-dialogue-action");
+            if (act === "toggle-vi") {
+              appState.dialogueState.hideVi = !appState.dialogueState.hideVi;
+            } else if (act === "role-A") {
+              appState.dialogueState.hideRole = appState.dialogueState.hideRole === "A" ? "none" : "A";
+            } else if (act === "role-B") {
+              appState.dialogueState.hideRole = appState.dialogueState.hideRole === "B" ? "none" : "B";
+            } else if (act === "role-none") {
+              appState.dialogueState.hideRole = "none";
+            }
+            saveState();
+            renderCurrentLesson();
+            return;
+          }
+
+          // 4. Check Dialogue Cloze Exercise
+          const clozeBtn = e.target.closest("[data-check-cloze]");
+          if (clozeBtn) {
+            const group = clozeBtn.getAttribute("data-check-cloze");
+            const selects = document.querySelectorAll(`select[data-cloze-group="${group}"]`);
+            let correctCount = 0;
+            selects.forEach(sel => {
+              sel.classList.remove("correct", "incorrect");
+              if (sel.value === sel.getAttribute("data-answer")) {
+                sel.classList.add("correct");
+                correctCount++;
+              } else {
+                sel.classList.add("incorrect");
+              }
+            });
+            const resEl = document.getElementById(`cloze-result-${group}`);
+            if (resEl) {
+              resEl.textContent = `Score: ${correctCount} / ${selects.length} correct`;
+              resEl.style.color = correctCount === selects.length ? "var(--accent-teal)" : "var(--accent-rose)";
+            }
+            return;
+          }
+
+          // 5. Speaking Timer Controls
+          if (e.target.id === "timerStartBtn") { startSpeakingTimer(); return; }
+          if (e.target.id === "timerPauseBtn") { pauseSpeakingTimer(); return; }
+          if (e.target.id === "timerResetBtn") { resetSpeakingTimer(); return; }
+
+          // 6. Speaking Level Tabs
+          const spTab = e.target.closest("[data-speaking-level]");
+          if (spTab) {
+            appState.speakingLevel = spTab.getAttribute("data-speaking-level");
+            saveState();
+            renderCurrentLesson();
+            return;
+          }
+
+          // 7. Reveal / Hide Sample Model Answers
+          const modelBtn = e.target.closest("[data-toggle-model]");
+          if (modelBtn) {
+            const targetId = modelBtn.getAttribute("data-toggle-model");
+            const box = document.getElementById(targetId);
+            if (box) box.classList.toggle("visible");
+            return;
+          }
+
+          // 8. Flashcard Controls
+          if (e.target.closest("#flashcardStage")) {
+            appState.flashcardFlipped = !appState.flashcardFlipped;
+            renderCurrentLesson();
+            return;
+          }
+          if (e.target.id === "fcPrevBtn") {
+            if (appState.flashcardIndex > 0) {
+              appState.flashcardIndex--;
+              appState.flashcardFlipped = false;
+              renderCurrentLesson();
+            }
+            return;
+          }
+          if (e.target.id === "fcNextBtn") {
+            appState.flashcardIndex++;
+            appState.flashcardFlipped = false;
+            renderCurrentLesson();
+            return;
+          }
+          if (e.target.id === "fcShuffleBtn") {
+            const arr = [...appState.vocabOrder];
+            for (let i = arr.length - 1; i > 0; i--) {
+              const j = Math.floor(Math.random() * (i + 1));
+              [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            appState.vocabOrder = arr;
+            appState.flashcardIndex = 0;
+            appState.flashcardFlipped = false;
+            saveState();
+            renderCurrentLesson();
+            return;
+          }
+          const fcFilterBtn = e.target.closest("[data-fc-filter]");
+          if (fcFilterBtn) {
+            appState.flashcardFilter = fcFilterBtn.getAttribute("data-fc-filter");
+            appState.flashcardIndex = 0;
+            appState.flashcardFlipped = false;
+            saveState();
+            renderCurrentLesson();
+            return;
+          }
+          const fcMarkBtn = e.target.closest("[data-fc-mark]");
+          if (fcMarkBtn) {
+            const wId = fcMarkBtn.getAttribute("data-word-id");
+            const status = fcMarkBtn.getAttribute("data-fc-mark");
+            appState.vocabStatus[wId] = status;
+            appState.flashcardIndex++;
+            appState.flashcardFlipped = false;
+            saveState();
+            renderCurrentLesson();
+            return;
+          }
+
+          // 9. Quiz Multiple Choice & Collocations
+          const mcqBtn = e.target.closest("[data-mcq-idx]");
+          if (mcqBtn) {
+            const idx = mcqBtn.getAttribute("data-mcq-idx");
+            const choice = mcqBtn.getAttribute("data-choice");
+            const correct = mcqBtn.getAttribute("data-correct");
+            const siblings = document.querySelectorAll(`[data-mcq-idx="${idx}"]`);
+            siblings.forEach(b => b.classList.remove("selected-correct", "selected-wrong"));
+            const fb = document.getElementById(`mcq-fb-${idx}`);
+            if (choice === correct) {
+              mcqBtn.classList.add("selected-correct");
+              if (fb) { fb.className = "quiz-feedback show ok"; fb.textContent = "✓ Correct! " + QUIZZES.mcq[idx].explain; }
+            } else {
+              mcqBtn.classList.add("selected-wrong");
+              if (fb) { fb.className = "quiz-feedback show err"; fb.textContent = "✗ Not quite. " + QUIZZES.mcq[idx].explain; }
+            }
+            return;
+          }
+
+          const collocBtn = e.target.closest("[data-colloc-idx]");
+          if (collocBtn) {
+            const idx = collocBtn.getAttribute("data-colloc-idx");
+            const choice = collocBtn.getAttribute("data-choice");
+            const correct = collocBtn.getAttribute("data-correct");
+            const siblings = document.querySelectorAll(`[data-colloc-idx="${idx}"]`);
+            siblings.forEach(b => b.classList.remove("selected-correct", "selected-wrong"));
+            const fb = document.getElementById(`colloc-fb-${idx}`);
+            if (choice === correct) {
+              collocBtn.classList.add("selected-correct");
+              if (fb) { fb.className = "quiz-feedback show ok"; fb.textContent = "✓ Correct! " + QUIZZES.collocations[idx].explain; }
+            } else {
+              collocBtn.classList.add("selected-wrong");
+              if (fb) { fb.className = "quiz-feedback show err"; fb.textContent = "✗ Try again. " + QUIZZES.collocations[idx].explain; }
+            }
+            return;
+          }
+
+          // 10. Check Matching & Gap-Fill Exercises
+          if (e.target.id === "checkMatchingBtn") {
+            const sels = document.querySelectorAll("[data-match-select]");
+            let ok = 0;
+            sels.forEach(s => {
+              s.classList.remove("correct", "incorrect");
+              if (s.value === s.getAttribute("data-answer")) { s.classList.add("correct"); ok++; }
+              else { s.classList.add("incorrect"); }
+            });
+            const msg = document.getElementById("matchingResultMsg");
+            if (msg) {
+              msg.textContent = `Matched ${ok} / ${sels.length} definitions correctly.`;
+              msg.style.color = ok === sels.length ? "var(--accent-teal)" : "var(--accent-rose)";
+            }
+            return;
+          }
+
+          if (e.target.id === "checkGapFillBtn") {
+            const sels = document.querySelectorAll("[data-gap-select]");
+            let ok = 0;
+            sels.forEach(s => {
+              s.classList.remove("correct", "incorrect");
+              if (s.value === s.getAttribute("data-answer")) { s.classList.add("correct"); ok++; }
+              else { s.classList.add("incorrect"); }
+            });
+            const msg = document.getElementById("gapFillResultMsg");
+            if (msg) {
+              msg.textContent = `Completed ${ok} / ${sels.length} sentences correctly.`;
+              msg.style.color = ok === sels.length ? "var(--accent-teal)" : "var(--accent-rose)";
+            }
+            return;
+          }
+        });
+
+        // Change Events (Checkboxes for Lesson Completion & Self-Assessment)
+        document.body.addEventListener("change", (e) => {
+          const completeCb = e.target.closest("[data-complete-lesson]");
+          if (completeCb) {
+            const id = completeCb.getAttribute("data-complete-lesson");
+            appState.completedLessons[id] = completeCb.checked;
+            saveState();
+            renderCurrentLesson();
+            return;
+          }
+
+          const checkCb = e.target.closest("[data-checklist-idx]");
+          if (checkCb) {
+            const idx = checkCb.getAttribute("data-checklist-idx");
+            appState.checklist[idx] = checkCb.checked;
+            saveState();
+          }
+        });
+
+        // Input Event (Auto-save Personal Notes)
+        document.body.addEventListener("input", (e) => {
+          const noteArea = e.target.closest("[data-lesson-note]");
+          if (noteArea) {
+            const id = noteArea.getAttribute("data-lesson-note");
+            appState.notes[id] = noteArea.value;
+            saveState();
+          }
+        });
+
+        // Keyboard Left/Right Navigation on Flashcards
+        document.addEventListener("keydown", (e) => {
+          if (appState.currentLesson !== "vocab") return;
+          if (e.target.tagName === "TEXTAREA" || e.target.tagName === "INPUT" || e.target.tagName === "SELECT") return;
+          if (e.key === "ArrowRight") {
+            appState.flashcardIndex++;
+            appState.flashcardFlipped = false;
+            renderCurrentLesson();
+          } else if (e.key === "ArrowLeft" && appState.flashcardIndex > 0) {
+            appState.flashcardIndex--;
+            appState.flashcardFlipped = false;
+            renderCurrentLesson();
+          } else if (e.key === " ") {
+            e.preventDefault();
+            appState.flashcardFlipped = !appState.flashcardFlipped;
+            renderCurrentLesson();
+          }
+        });
+      }
+
+      // Initialise Application on DOMContentLoaded
+      window.addEventListener("DOMContentLoaded", () => {
+        initEventListeners();
+        renderCurrentLesson();
+      });
+    })();
+  </script>
+</body>
+</html>
